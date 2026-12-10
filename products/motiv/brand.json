@@ -1,0 +1,67 @@
+{
+  "customer": "Motiv",
+  "site": "https://emruz.com/motiv",
+  "author": "",
+  "footer": "",
+  "assistant_name": "Odi",
+  "colors": {
+    "primary": "#155DFC",
+    "secondary": "#4F46E5",
+    "accent": "#14B8A6",
+    "dark": "#0F172B",
+    "light": "#EFF6FF",
+    "text": "#101828",
+    "muted": "#4A5565",
+    "background": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": {
+      "web": "Outfit",
+      "office": "Arial"
+    },
+    "body": {
+      "web": "Source Sans 3",
+      "office": "Arial"
+    }
+  },
+  "logo": {
+    "on_light": "assets/logo-on-light.png",
+    "on_dark": "assets/logo-on-dark.png"
+  },
+  "shape": {
+    "corner": "rounded"
+  },
+  "web": {
+    "radius": "8px",
+    "radius_large": "12px",
+    "spacing": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      80,
+      96
+    ],
+    "type_scale": {
+      "display": "48/56",
+      "h1": "36/44",
+      "h2": "30/38",
+      "h3": "20/28",
+      "h4": "18/26",
+      "body": "16/24",
+      "small": "14/20",
+      "caption": "12/16"
+    },
+    "font_stack": {
+      "heading": "Outfit, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "body": "\"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif"
+    },
+    "max_width": "1280px",
+    "accent_on_light": "#0F766E",
+    "accent_soft": "#5EEAD4"
+  }
+}
