@@ -1,12 +1,12 @@
 # Style guide: Motiv (web and app)
 
-Status: approved by owner, 2026-12-09 (body font: Source Sans 3, owner 2026-12-09). Follows audit.md owner decisions (2026-12-09) and identity.md. Inherits the Emruz style guide (emruz-website/marketing/brand/style-guide.md, read in place) for layout, spacing and type scale. Decks use the Office fonts in brand.json.
+Status: approved by owner, 2026-12-09 (body font: Source Sans 3, owner 2026-12-09; Odi pills and recording panel tabs in section 5, owner 2026-12-10). Follows audit.md owner decisions (2026-12-09) and identity.md. Inherits the Emruz style guide (emruz-website/marketing/brand/style-guide.md, read in place) for layout, spacing and type scale. Decks use the Office fonts in brand.json.
 
 ## 1. Palette
 | Token | Hex | Role | Use | Don't |
 |---|---|---|---|---|
 | --color-primary | #155DFC | Buttons, links, key headings (Emruz master) | White text on it; links on white or #EFF6FF | Large areas behind body text on dark (3.40:1 on #0F172B) |
-| --color-secondary | #4F46E5 | Indigo from the icon; secondary buttons | White text on it | Next to primary in the same button group; the Odi chip (uses #0F172B) |
+| --color-secondary | #4F46E5 | Indigo from the icon; secondary buttons | White text on it | Next to primary in the same button group; the Odi pills and label (use #0F172B) |
 | --color-accent | #14B8A6 | Motiv's teal: the icon, highlights on dark | On #0F172B (7.16:1); shapes on dark | Text or thin lines on white (2.49:1) |
 | --color-accent-on-light | #0F766E | Teal for text and small marks on light | On white (5.47:1) and #EFF6FF (5.03:1) | |
 | --color-accent-soft | #5EEAD4 | Light teal (icon) | Highlights on #0F172B (12.05:1) | On white |
@@ -43,7 +43,7 @@ Changed from the extracted brand.json (originals): primary was #4F46E5 (now #155
 - The app already uses Source Sans 3; no app change needed.
 
 ## 3. Layout
-Radius 8 px (cards, buttons), 12 px (large cards), pill for chips; spacing 4, 8, 12, 16, 24, 32, 48, 64, 80, 96; max width 1280 px; generous white space with #F9FAFB section bands. As Emruz.
+Radius 8 px (cards, buttons), 12 px (large cards), pill for chips and the Odi pills (section 5); spacing 4, 8, 12, 16, 24, 32, 48, 64, 80, 96; max width 1280 px; generous white space with #F9FAFB section bands. As Emruz.
 
 ## 4. Logo use
 - Files: assets/brand/logo-on-light.png (896 px; works on light and dark because the tile carries its own background), motiv-logo.svg (source), motiv-tray.svg (menu bar).
@@ -53,9 +53,12 @@ Radius 8 px (cards, buttons), 12 px (large cards), pill for chips; spacing 4, 8,
 - Don't: recolor, change the gradient, stretch, add shadows or effects, put it on a busy photo, or crop the tile.
 
 ## 5. Odi in visuals
-- Odi is named in the UI with a chip: "Odi" in Outfit 600, white on #0F172B (17.83:1), pill radius; 14 px preferred, 12 px minimum; never styled like a button (no hover state); always the text "Odi" (panel, 2026-12-09).
+- Odi label: "Odi" in Outfit 600, white on #0F172B (17.83:1), pill radius, 20 px high, 12 px text; no icon, no hover, not focusable. It marks who is talking: on each of Odi's answers, the "Thinking" line and the live nudges list. Always the text "Odi" (panel, 2026-12-09; size, owner 2026-12-10).
 - Avatar: none (panel, 2026-12-09: four vetoes on the microphone character). Revisit only with a separate, simple mark after buyer testing.
-- Launcher (the button that opens Odi; owner and UX panel, 2026-12-09): a pill, navy #0F172B, 40 px high, a white Lucide chat icon plus "Ask Odi" in Outfit 600 at 15 px. Tooltip and accessible name "Ask Odi (⌘J)" / "Ask Odi". Hover state and a #155DFC focus ring; no shadow. It is the named "launcher" exception to the 8 px button radius. Compact form (narrow windows): icon plus "Ask", 32 px high minimum, accessible name "Ask Odi". During a recording: icon only, no text. Hidden while the Odi pane is open; focus returns to it when the pane closes; aria-expanded and aria-controls set. Lists it floats over get bottom padding. The chip never has an icon or hover; the launcher always has both.
+- Odi pills (owner, 2026-12-10; replaces the 2026-12-09 launcher spec): navy #0F172B pills, 28 px high, padding about 6 x 12 px, Outfit 600 at 13 px, white text, a white Lucide message-circle icon (14 px) before the text. Hover state and a #155DFC focus ring with a 2 px offset; no shadow. The pill radius is the named "launcher" exception to the 8 px button radius. Kept compact so they don't take space from the content.
+  - "Ask Odi": icon plus "Ask Odi", heads the open Odi pane. No other chat icon in the pane.
+  - "Odi": icon plus "Odi", the launcher while the pane is closed, fixed bottom right; tooltip "Ask Odi (⌘J)", accessible name "Ask Odi"; focus returns to it when the pane closes; aria-expanded and aria-controls set. Lists it floats over get bottom padding.
+- Recording screen panel (owner, 2026-12-10): two pill tabs at the top, Notes and Odi, the same size and at least 72 px wide. Filled when the section shows (Notes: white with a 1.5 px #101828 border and #101828 text; Odi: navy with white text), outlined when hidden (1 px gray border; Notes text muted, Odi text navy). Each tab turns its section on or off; both on stack with a draggable divider; turning off the last one collapses the panel. Collapsed, the panel is a narrow strip with the same two pills stacked: Notes outlined with #101828 text, Odi navy. Under the tabs, each section has only a one-line muted subheader (the linked meeting; the model, with new chat and history buttons); no section titles or extra chat icons.
 - Example questions, shown as suggested-question chips: the owner's three (voice.md §2).
 
 ## 6. Imagery and icons
