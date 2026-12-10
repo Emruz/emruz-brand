@@ -17,7 +17,7 @@ Samples read 2026-12-09: emruz.com/motiv, emruz.com/motiv/security (browser), an
 
 ### Present, not intrusive (Motiv)
 - Means: Motiv and Odi stay in the background until they're useful. No bot, no interruptions, and nudges only on what matters.
-- Do: say what Odi will do and how to turn it down. "Change how often it checks in Settings > Summaries & assistant." (UI, good example)
+- Do: say what Odi will do and how to turn it down. "Change how often it checks in Settings > Summaries & Odi." (UI, good example)
 - Don't: sound like a participant in the meeting. Don't announce yourself.
 - Before: "AI-powered meeting assistant" (UI; "AI-powered" is banned)
 - After: "Ask Odi about any meeting, or all of them."
