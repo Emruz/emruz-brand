@@ -41,7 +41,7 @@ Emruz talks like a senior practitioner who builds tools for people like himself:
 - Emruz kits (lowercase "kits" as the family); single kits capitalized: Release Kit, Founder Kit, Marketing Kit, Product Kit.
 - Kit Pass (owner, naming panel 2026-12-06, #139): the bundle of every kit. "Emruz Kit Pass" on first mention on a page and at checkout (ConvertKit is now Kit, kit.com); "Kit Pass" after that. Under the name: "Every kit, including packs added later." On buy-once and lifetime prices: "Buy once, keeps working." Never "All kits".
 - Free Kit (same panel, #139): 2 to 3 free skills from every kit, free with an account. Always capitalized. Card line: "2 to 3 skills from every kit, free with an account." Single skills are still "free skills", never "testing kit". Which skills are free comes from emruz-kits access.yml.
-- No assistant or feature persona names.
+- Odi (owner, 2026-12-13): the emruz.com chat bot, the same assistant as in Motiv and Motiv Brain. Read the name from shared.json. Capital O, rest lowercase; never "ODI" or "Odi AI". No other assistant or feature persona names.
 
 ## Proof (claims the brand can make today)
 | Claim | Source |
@@ -72,7 +72,7 @@ Firm (accepted ADRs or design doc; describe as "in development"):
 
 Planned (say "planned", no specifics): twins per role that answer and draft as you would; earned autonomy with zones, drafts-only by default, kill switch and audit trail; Send to brain from Motiv meetings; phone app with an end-to-end encrypted relay.
 
-Keep off the site: the Motiv Brain name until the trademark check is done; the assistant name Odi; pricing, tiers and bundling; performance numbers; twin accuracy; Windows availability; home server hardware.
+Keep off the site: the Motiv Brain name until the trademark check is done; pricing, tiers and bundling; performance numbers; twin accuracy; Windows availability; home server hardware.
 Exception (owner, 2026-12-04): the live /motiv/brain page keeps the Motiv Brain name, post-launch prices and the founder's reservation as they are; the owner accepts the trademark and pricing risk.
 Not in the owner's firm list: kits writing to or reading from the Brain vault. Treat as planned.
 

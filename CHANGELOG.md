@@ -3,7 +3,7 @@
 Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag for each release is v20YY.MM.# with the same numbers.
 
 ## v26.12.3
-- Shared assistant name, emruz.com brand, releases and consumer README (#3, branch feature/3-shared-assistant, 2026-12-13): added shared.json with assistant_name "Odi" for Motiv, Motiv Brain and emruz.com; added products/emruz (brand.json, identity.md, voice.md, style-guide.md) from the approved vault brand; README documents the files, brand.json fields, tag scheme and how to pin. Tag scheme is now repo-wide (v2026.12.3). products/motiv/brand.json keeps assistant_name for now, deprecated.
+- Shared assistant name, emruz.com brand, releases and consumer README (#3, branch feature/3-shared-assistant, 2026-12-13): added shared.json with assistant_name "Odi" for Motiv, Motiv Brain and emruz.com; added products/emruz (brand.json, identity.md, voice.md, style-guide.md) from the approved vault brand, with identity.md changed so Odi is the emruz.com chat bot (owner, 2026-12-13); README documents the files, brand.json fields, tag scheme and how to pin. Tag scheme is now repo-wide (v2026.12.3). products/motiv/brand.json keeps assistant_name for now, deprecated.
 - Consumers: emruz-website reads shared.json and products/emruz (Emruz/emruz-website#101). Motiv and Motiv Brain should switch to shared.json (Emruz/motiv#69; Motiv Brain follow-up). No breaking changes.
 
 ## v26.12.2
