@@ -1,6 +1,10 @@
 # Changelog
 
-Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag for each release is v20YY.MM.# with the same numbers.
+Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag and GitHub Release for each release use the same name (v26.12.3). Tags from before v26.12.4 in the v20YY.MM.# and motiv-v20YY.MM.# forms stay so existing pins resolve.
+
+## v26.12.4
+- Release tags in the vYY.MM.N form (#6, branch feature/6-short-tags, 2026-12-13): tags and GitHub Releases now use the CHANGELOG name. v26.12.3 tagged on 9b13a2e (same commit as v2026.12.3) and marked latest. README "Versions and tags" and the pinning examples use v26.12.3; older tags (v2026.12.3, motiv-v2026.12.1, motiv-v2026.12.2) and their Releases stay.
+- Consumers: no file changes. Pins on v2026.12.3 still resolve; new pins use v26.12.3. Unblocks Emruz/motiv-brain#55.
 
 ## v26.12.3
 - Shared assistant name, emruz.com brand, releases and consumer README (#3, branch feature/3-shared-assistant, 2026-12-13): added shared.json with assistant_name "Odi" for Motiv, Motiv Brain and emruz.com; added products/emruz (brand.json, identity.md, voice.md, style-guide.md) from the approved vault brand, with identity.md changed so Odi is the emruz.com chat bot (owner, 2026-12-13); README documents the files, brand.json fields, tag scheme and how to pin. Tag scheme is now repo-wide (v2026.12.3). products/motiv/brand.json keeps assistant_name for now, deprecated.
