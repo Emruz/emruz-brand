@@ -46,7 +46,9 @@ How and where each value is used, with contrast ratios, is in the product's styl
 | `colors.secondary` | Secondary accents. |
 | `colors.accent` | Small highlights. Contrast limits per product are in its style-guide.md. |
 | `colors.dark`, `colors.light` | Dark and light surfaces. |
-| `colors.text`, `colors.muted` | Body text and secondary text. |
+| `colors.text` | Main text. On emruz.com: headings. |
+| `colors.body` | Emruz only. Body copy, when it differs from `colors.text`. |
+| `colors.muted` | Secondary text: captions and meta. |
 | `colors.background` | Page background. |
 | `fonts.heading`, `fonts.body` | `web`: web font family. `office`: fallback for Word, PowerPoint and email. |
 | `logo.on_light`, `logo.on_dark` | Logo paths relative to the product folder. Empty means no logo file yet. |
