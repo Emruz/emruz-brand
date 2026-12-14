@@ -20,7 +20,7 @@ Each product folder holds:
 | `voice.md` | How the product writes and speaks, with do and don't examples. |
 | `style-guide.md` | How colors, type, logos and components are used. |
 | `audit.md` | Audit of the existing brand and the owner's decisions (Motiv only). |
-| `assets/` | Logos and icons referenced by brand.json and the docs. |
+| `assets/` | Logos, icons and audit images referenced by brand.json and the docs. Copied files record source and license in a `SOURCE.md` beside them. |
 
 New products follow the pattern in `products/motiv`.
 
