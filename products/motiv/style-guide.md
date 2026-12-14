@@ -46,9 +46,9 @@ Changed from the extracted brand.json (originals): primary was #4F46E5 (now #155
 Radius 8 px (cards, buttons), 12 px (large cards), pill for chips and the Odi pills (section 5); spacing 4, 8, 12, 16, 24, 32, 48, 64, 80, 96; max width 1280 px; generous white space with #F9FAFB section bands. As Emruz.
 
 ## 4. Logo use
-- Files: assets/brand/logo-on-light.png (896 px; works on light and dark because the tile carries its own background), motiv-logo.svg (source), motiv-tray.svg (menu bar).
+- Files: assets/logo-on-light.png (896 px; works on light and dark because the tile carries its own background), assets/motiv-logo.svg (source), assets/motiv-tray.svg (menu bar).
 - Clear space: at least 1/4 of the icon's width on every side.
-- Minimum size: 32 px; it is legible at 32 px (audit/logo-at-32px.png). Below 32 px, use motiv-tray.svg.
+- Minimum size: 32 px; it is legible at 32 px (assets/audit/logo-at-32px.png). Below 32 px, use assets/motiv-tray.svg.
 - Placement: beside "Motiv" set in Outfit 600; the Emruz wordmark leads in the site header.
 - Don't: recolor, change the gradient, stretch, add shadows or effects, put it on a busy photo, or crop the tile.
 

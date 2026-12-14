@@ -1,12 +1,12 @@
 # Brand audit: Motiv (2026-12-09)
 
-Mode: full (own product). Sources: brand.json and brand-profile.md (2026-12-09); assets/brand (logo files, extract-motiv.json); emruz.com/motiv and emruz.com/motiv/security, read 2026-12-09; the Emruz brand (emruz-website/marketing/brand, read in place); founder icp.md, gtm.md and competitors.md; home pages of Granola, Jamie, Otter and Fireflies, read 2026-12-09.
+Mode: full (own product). Sources: brand.json and brand-profile.md (2026-12-09); the Motiv vault assets/brand folder (logo files, extract-motiv.json; outside this repo); emruz.com/motiv and emruz.com/motiv/security, read 2026-12-09; the Emruz brand (emruz-website/marketing/brand, read in place); founder icp.md, gtm.md and competitors.md; home pages of Granola, Jamie, Otter and Fireflies, read 2026-12-09.
 
 ## 1. Validity
 - **Consistency:** /motiv uses the Emruz palette (#155DFC primary, #0F172B dark, #EFF6FF tint) and Outfit with Geist. The Motiv icon brings indigo #4F46E5, violet #7C3AED and teal #14B8A6, which appear nowhere else on the page. The app UI uses neutral greys and Source Sans 3. That makes three color systems and two body fonts across Motiv's surfaces.
 - **Contrast (contrast.py on brand.json):** every pair passes except accent #14B8A6 on white, at 2.49:1 against a 3:1 large-text and shape threshold. White on #14B8A6 is also 2.49:1. Passing alternatives: #0F766E on white is 5.47:1 (passes 4.5:1); #0D9488 on white is 3.74:1 (passes 3:1 only).
 - **Guide conflicts:** there is no Motiv guide. Against the Emruz guide (brand.json, 2026-11-28): Emruz primary is #155DFC and secondary #4F46E5. The extracted Motiv brand.json uses #4F46E5 as primary.
-- **Logo quality:** the SVG source exists; the PNG is 896 px after trimming. The icon carries its own tile, so one file works on light and dark. At 32 px the headphones, microphone and smile stay readable (assets/brand/audit/logo-at-32px.png). There is no Motiv wordmark.
+- **Logo quality:** the SVG source exists; the PNG is 896 px after trimming. The icon carries its own tile, so one file works on light and dark. At 32 px the headphones, microphone and smile stay readable (assets/audit/logo-at-32px.png). There is no Motiv wordmark.
 - **Fit with positioning and ICP:** gtm.md positioning A is for "solo advisers whose clients ban meeting bots". The /motiv audience line reads "Built for consultants, managers, salespeople and anyone in regulated or confidential work", which is broader and names salespeople, who are outside the first segment. The hero line, "Meeting notes without sending your audio to anyone's cloud.", fits.
 
 ## 2. Staleness
