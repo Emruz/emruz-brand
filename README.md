@@ -62,8 +62,10 @@ How and where each value is used, with contrast ratios, is in the product's styl
 ## Versions and tags
 
 - One version for the whole repo: `vYY.MM.N` in CHANGELOG.md, where N counts the issues shipped that month.
-- Each release is a git tag and a GitHub Release named `v20YY.MM.N` with the same numbers (CHANGELOG `v26.12.3` is tag `v2026.12.3`).
-- Tags `motiv-v2026.12.1` and `motiv-v2026.12.2` predate this scheme. They stay and have Releases; they match CHANGELOG `v26.12.1` and `v26.12.2`.
+- Each release is a git tag and a GitHub Release with the same name as its CHANGELOG section: CHANGELOG `v26.12.3` is tag `v26.12.3`.
+- Older tags stay, with their Releases, so existing pins still resolve. Don't use them for new pins:
+  - `v2026.12.3` is the same commit as `v26.12.3`.
+  - `motiv-v2026.12.1` and `motiv-v2026.12.2` match CHANGELOG `v26.12.1` and `v26.12.2`.
 - The newest Release is the latest brand. Consumers compare their pinned tag with it.
 
 ## Consuming
@@ -72,7 +74,7 @@ Pin a release as a git submodule at `vendor/emruz-brand` and read the files at b
 
 ```
 git submodule add https://github.com/Emruz/emruz-brand.git vendor/emruz-brand
-git -C vendor/emruz-brand checkout v2026.12.3
+git -C vendor/emruz-brand checkout v26.12.3
 git add .gitmodules vendor/emruz-brand
 ```
 
@@ -82,7 +84,7 @@ To bump:
 
 ```
 git -C vendor/emruz-brand fetch --tags
-git -C vendor/emruz-brand checkout v2026.12.3
+git -C vendor/emruz-brand checkout v26.12.3
 git add vendor/emruz-brand
 ```
 
