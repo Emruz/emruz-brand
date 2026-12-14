@@ -18,6 +18,8 @@ Source: brand-profile.md (local build, 2026-11-28). The owner confirmed nothing 
 | --color-border | #E5E7EB | Card and input borders | | |
 | States | #DC2626 error, #16A34A success, #D97706 warning | Form and status messages | Always with an icon or text, not color alone | |
 
+In brand.json: colors.text is --color-text (#101828, headings), colors.body is --color-body (#4A5565, body copy) and colors.muted is --color-muted (#6A7282, captions and meta). Decided 2026-12-13 (#10): colors.muted is the muted color, not body text; before v26.12.6 it held #4A5565.
+
 **Approved 2026-11-28: one brand blue.** Motiv and the kits now use indigo (#4F46E5) where the rest of the site uses blue. Use --color-primary everywhere, so the ecosystem reads as one brand. Product identity comes from each product's logo and name, not a second button color.
 
 **Approved 2026-11-28: fix two failing pairs on the home page.**
@@ -29,7 +31,7 @@ Source: brand-profile.md (local build, 2026-11-28). The owner confirmed nothing 
 **Approved 2026-11-28: one source of colors.** globals.css holds an older, unused set of CSS variables (--brand-primary #2563eb and others). Replace them with the tokens above and point the Tailwind theme at them, so a color changes in one place.
 
 ## 2. Type
-- Headings: Outfit, weight 600. Body: Geist, weight 400; 500 for buttons and labels. Both open source (SIL OFL), self-hosted through next/font. Fallback stack: `system-ui, -apple-system, "Segoe UI", Arial, sans-serif`.
+- Headings: Outfit, weight 600. Body: Source Sans 3, weight 400; 500 for buttons and labels. Both open source (SIL OFL), self-hosted as woff2 files (emruz.com: public/fonts, declared in globals.css). Fallback stack: `system-ui, -apple-system, "Segoe UI", Arial, sans-serif`.
 - Scale (size / line height, px):
   | Role | Mobile | Desktop |
   |---|---|---|

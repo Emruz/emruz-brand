@@ -10,7 +10,8 @@
     "dark": "#0F172B",
     "light": "#EFF6FF",
     "text": "#101828",
-    "muted": "#4A5565",
+    "body": "#4A5565",
+    "muted": "#6A7282",
     "background": "#FFFFFF"
   },
   "fonts": {
@@ -19,7 +20,7 @@
       "office": "Arial"
     },
     "body": {
-      "web": "Geist",
+      "web": "Source Sans 3",
       "office": "Arial"
     }
   },
@@ -57,7 +58,7 @@
     },
     "font_stack": {
       "heading": "Outfit, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
-      "body": "Geist, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif"
+      "body": "\"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif"
     },
     "max_width": "1280px"
   }

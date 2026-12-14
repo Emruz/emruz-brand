@@ -2,6 +2,10 @@
 
 Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag and GitHub Release for each release use the same name (v26.12.3). Tags from before v26.12.4 in the v20YY.MM.# and motiv-v20YY.MM.# forms stay so existing pins resolve.
 
+## v26.12.6
+- emruz.com body font and text colors (#10, branch fix/10-emruz-body-font, 2026-12-13): products/emruz/brand.json body font is Source Sans 3 (fonts.body.web and web.font_stack.body), as on emruz.com since its v26.12.4; new colors.body #4A5565 (body copy); colors.muted is now #6A7282 (captions and meta), matching style-guide.md. style-guide.md says Source Sans 3, self-hosted as woff2, and maps colors.text, colors.body and colors.muted to the site tokens. README brand.json fields list colors.body.
+- Consumers: emruz-website reads products/emruz (bumps its pin and checks body font and colors in Emruz/emruz-website#101). colors.muted changed value; colors.body is new. Motiv is not affected.
+
 ## v26.12.5
 - Motiv asset paths (#8, branch fix/8-motiv-asset-paths, 2026-12-13): products/motiv/style-guide.md paths now point at assets/logo-on-light.png, assets/motiv-logo.svg, assets/motiv-tray.svg and assets/audit/logo-at-32px.png. Added products/motiv/assets/audit/logo-at-32px.png (copied from the Motiv vault) with SOURCE.md. audit.md points at the new file and marks the vault assets/brand folder as outside this repo. README assets row updated.
 - Consumers: none (docs and an audit image only). No follow-up issues.
