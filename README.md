@@ -10,6 +10,10 @@ Shared brand config for Emruz products. This repo is the source of truth: consum
 | `products/emruz/` | The Emruz brand on emruz.com. Source: the approved vault brand (tenants/emruz/projects/emruz-website/marketing/brand, approved 2026-12-04). |
 | `products/motiv/` | Motiv and Motiv Brain. |
 | `CHANGELOG.md` | Releases, newest first. |
+| `LAUNCH/` | Repo rules and review records (see below). |
+| `scripts/` | Checks, tests, git hook installer, review gate and ship script (see below). |
+| `.githooks/` | Versioned git hooks, turned on by `scripts/install-hooks.sh`. |
+| `.github/workflows/pr-review-record.yml` | Checks each PR has its review record. |
 
 Each product folder holds:
 
@@ -23,6 +27,47 @@ Each product folder holds:
 | `assets/` | Logos, icons and audit images referenced by brand.json and the docs. Copied files record source and license in a `SOURCE.md` beside them. |
 
 New products follow the pattern in `products/motiv`.
+
+## LAUNCH/
+
+| Path | What it is |
+|---|---|
+| `LAUNCH/repo-rules.md` | GitHub protections audit (repo-rules-audit): tier, results and the `gh` commands that fix gaps. |
+| `LAUNCH/ruleset-main.json` | The ruleset for main that `repo-rules.md` tells the owner to apply. |
+| `LAUNCH/reviews/<branch>.md` | One review record per branch (repo-pr-review), `/` in the branch name written as `-`. Committed alone as the branch's last commit. |
+| `LAUNCH/license-checklist.md` | Licences of the tools this repo uses (oss-license-audit). |
+
+## Development
+
+After cloning, turn on the git hooks once:
+
+```
+scripts/install-hooks.sh
+```
+
+The pre-commit hook runs gitleaks on staged changes; the pre-push hook refuses pushes to main and force pushes. Needs gitleaks: `brew install gitleaks`.
+
+Run the tests on every branch:
+
+```
+scripts/test.sh
+```
+
+It checks that every JSON file parses, every SVG is well-formed, every asset path in `brand.json` and the product docs exists, and no image carries metadata (PNG text, time or EXIF chunks; JPEG EXIF, XMP or IPTC; SVG `<metadata>` or editor attributes). Image types it can't inspect fail. It also runs self-tests that prove each check refuses bad input.
+
+## Shipping
+
+1. Each issue adds its `## vYY.MM.N` section to CHANGELOG.md, by hand, in its last code commit.
+2. Run repo-pr-review on the branch and commit its record (`LAUNCH/reviews/<branch>.md`) alone.
+3. From the branch, ship every version in it:
+
+```
+scripts/ship.sh v26.12.7
+```
+
+For a stack, list every version: `scripts/ship.sh v26.12.7 v26.12.8`. The script refuses versions that aren't the newest CHANGELOG sections, skip a number, aren't in the current month or already have a tag. It runs the review gate (`scripts/ship-gate.sh`) and the tests, pushes, opens or updates the PR with the CHANGELOG sections and `Closes #N`, waits for the checks, merges, then tags the merge commit and creates a GitHub Release per version. It stops at the first failure; rerun it after the fix.
+
+Rollback: pushes to main are blocked, so a rollback is a revert on a branch and a PR. Consumers stay on their pinned tag; fix forward with a new release.
 
 ## shared.json
 

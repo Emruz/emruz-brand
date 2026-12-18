@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Self-test for scripts/check.py: a clean fixture repo passes, and each broken
+# fixture (bad JSON, malformed SVG, missing asset, image metadata, uncheckable
+# image type) must fail.
+#   scripts/test-check.sh
+set -euo pipefail
+cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+CHECK="$PWD/scripts/check.py"
+TMP="$(mktemp -d)"
+trap 'rm -rf "${TMP:?}"' EXIT INT TERM
+pass=0
+fail=0
+
+# Minimal PNG: signature, IHDR, IDAT, IEND (CRCs are not checked by check.py).
+png() { # file, optional extra chunk type
+  python3 - "$1" "${2:-}" <<'PY'
+import sys, struct, zlib
+def chunk(t, d=b""):
+    return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+out = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 0, 0, 0, 0))
+if sys.argv[2]:
+    out += chunk(sys.argv[2].encode(), b"Software\x00fixture")
+out += chunk(b"IDAT", zlib.compress(b"\x00\x00")) + chunk(b"IEND")
+open(sys.argv[1], "wb").write(out)
+PY
+}
+
+fixture() { # dir: a clean product repo
+  mkdir -p "$1/products/demo/assets"
+  git -C "$1" init -q
+  printf '{"assistant_name": "Test"}\n' >"$1/shared.json"
+  printf '{"logo": {"on_light": "assets/logo.png", "on_dark": ""}}\n' >"$1/products/demo/brand.json"
+  printf 'Logo: assets/logo.png and assets/mark.svg.\n' >"$1/products/demo/style-guide.md"
+  printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>\n' >"$1/products/demo/assets/mark.svg"
+  png "$1/products/demo/assets/logo.png"
+}
+
+expect() { # want(0|1), name, dir
+  local got=0
+  python3 "$CHECK" "$3" >"$TMP/out" 2>&1 || got=1
+  if [ "$got" = "$1" ]; then
+    pass=$((pass + 1)); echo "ok   $2"
+  else
+    fail=$((fail + 1)); echo "FAIL $2 (exit $got, wanted $1)"; sed 's/^/     /' "$TMP/out"
+  fi
+}
+
+case_dir() { local d="$TMP/$1"; fixture "$d"; printf '%s' "$d"; }
+
+d="$(case_dir clean)"; expect 0 "clean fixture passes" "$d"
+d="$(case_dir badjson)"; printf '{"a": }\n' >"$d/shared.json"; expect 1 "invalid shared.json fails" "$d"
+d="$(case_dir badbrand)"; printf '{"logo": \n' >"$d/products/demo/brand.json"; expect 1 "invalid brand.json fails" "$d"
+d="$(case_dir badsvg)"; printf '<svg xmlns="http://www.w3.org/2000/svg"><rect>\n' >"$d/products/demo/assets/mark.svg"; expect 1 "malformed SVG fails" "$d"
+d="$(case_dir svgmeta)"; printf '<svg xmlns="http://www.w3.org/2000/svg"><metadata>x</metadata></svg>\n' >"$d/products/demo/assets/mark.svg"; expect 1 "SVG <metadata> fails" "$d"
+d="$(case_dir svgink)"; printf '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" inkscape:version="1"/>\n' >"$d/products/demo/assets/mark.svg"; expect 1 "SVG editor attributes fail" "$d"
+d="$(case_dir missingjson)"; rm "$d/products/demo/assets/logo.png"; printf 'Logo only.\n' >"$d/products/demo/style-guide.md"; expect 1 "missing asset in brand.json fails" "$d"
+d="$(case_dir missingmd)"; printf 'See assets/gone.svg\n' >>"$d/products/demo/style-guide.md"; expect 1 "missing asset in a doc fails" "$d"
+d="$(case_dir escape)"; printf 'See assets/../../other/assets/x.png\n' >>"$d/products/demo/style-guide.md"; mkdir -p "$d/products/other/assets"; png "$d/products/other/assets/x.png"; expect 1 "asset path leaving the product folder fails" "$d"
+d="$(case_dir pngtext)"; png "$d/products/demo/assets/logo.png" tEXt; expect 1 "PNG tEXt chunk fails" "$d"
+d="$(case_dir pngexif)"; png "$d/products/demo/assets/logo.png" eXIf; expect 1 "PNG eXIf chunk fails" "$d"
+d="$(case_dir pngtime)"; png "$d/products/demo/assets/logo.png" tIME; expect 1 "PNG tIME chunk fails" "$d"
+d="$(case_dir jpegexif)"; printf '\xff\xd8\xff\xe1\x00\x04ab\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 1 "JPEG EXIF segment fails" "$d"
+d="$(case_dir jpegclean)"; printf '\xff\xd8\xff\xdb\x00\x04ab\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 0 "JPEG without metadata passes" "$d"
+d="$(case_dir webp)"; printf 'RIFF' >"$d/products/demo/assets/x.webp"; expect 1 "uncheckable image type fails" "$d"
+d="$(case_dir ignored)"; printf 'x.webp\n' >"$d/.gitignore"; printf 'RIFF' >"$d/x.webp"; expect 0 "git-ignored files are skipped" "$d"
+
+echo "check.py self-test: $pass passed, $fail failed"
+[ "$fail" -eq 0 ]

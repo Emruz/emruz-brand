@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Repo checks for emruz-brand. Standard library only.
+
+  python3 scripts/check.py [ROOT]
+
+1. Every *.json parses (brand.json, shared.json and any other).
+2. Every *.svg is well-formed XML and carries no editor metadata.
+3. Every asset path in products/<p>/brand.json and products/<p>/**/*.md
+   exists under products/<p>/.
+4. Committed images carry no metadata: PNG text, time and EXIF chunks,
+   JPEG EXIF/XMP/IPTC segments, SVG <metadata> or editor attributes.
+   Image types it can't inspect fail rather than pass unchecked.
+
+Files are those git tracks plus untracked ones not ignored, so a new file is
+checked before it is committed. Exit 1 on any failure.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".svg", ".gif", ".webp", ".ico", ".tif", ".tiff", ".heic", ".avif", ".bmp"}
+ASSET_RE = re.compile(r"assets/[A-Za-z0-9_./-]*[A-Za-z0-9_-]\.(?:png|jpe?g|svg|gif|webp|ico|pdf|woff2?|ttf|otf)\b", re.I)
+PNG_SIG = b"\x89PNG\r\n\x1a\n"
+PNG_META = {b"tEXt", b"zTXt", b"iTXt", b"tIME", b"eXIf"}
+SVG_EDITOR_NS = ("inkscape", "sodipodi", "adobe", "sketch", "figma", "illustrator")
+
+
+def files(root):
+    out = subprocess.run(
+        ["git", "-c", "core.fsmonitor=", "-C", root, "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+        check=True, capture_output=True,
+    ).stdout.decode()
+    return sorted(p for p in out.split("\0") if p and os.path.isfile(os.path.join(root, p)))
+
+
+def png_meta(data):
+    if not data.startswith(PNG_SIG):
+        return ["not a PNG"]
+    found, i = [], 8
+    while i + 8 <= len(data):
+        length = int.from_bytes(data[i:i + 4], "big")
+        kind = data[i + 4:i + 8]
+        if kind in PNG_META:
+            found.append(kind.decode())
+        if kind == b"IEND":
+            break
+        i += 12 + length
+    else:
+        found.append("truncated (no IEND)")
+    return found
+
+
+def jpeg_meta(data):
+    if not data.startswith(b"\xff\xd8"):
+        return ["not a JPEG"]
+    found, i = [], 2
+    while i + 4 <= len(data) and data[i] == 0xFF:
+        marker = data[i + 1]
+        if marker in (0xD9, 0xDA):
+            break
+        length = int.from_bytes(data[i + 2:i + 4], "big")
+        if marker == 0xE1:
+            found.append("APP1 (EXIF/XMP)")
+        elif marker == 0xED:
+            found.append("APP13 (IPTC)")
+        elif marker == 0xFE:
+            found.append("COM")
+        i += 2 + length
+    return found
+
+
+def svg_meta(text):
+    found = []
+    if re.search(r"<(?:[A-Za-z0-9_-]+:)?metadata\b", text):
+        found.append("<metadata>")
+    for ns in SVG_EDITOR_NS:
+        if re.search(r"xmlns:" + ns + r"\b|\b" + ns + r":", text, re.I):
+            found.append(ns + " attributes")
+    return found
+
+
+def main(root):
+    errors = []
+    tracked = files(root)
+
+    for p in tracked:
+        full = os.path.join(root, p)
+        ext = os.path.splitext(p)[1].lower()
+        if ext == ".json":
+            try:
+                with open(full, encoding="utf-8") as f:
+                    json.load(f)
+            except (ValueError, UnicodeDecodeError) as e:
+                errors.append(f"{p}: invalid JSON: {e}")
+        if ext not in IMAGE_EXT:
+            continue
+        with open(full, "rb") as f:
+            data = f.read()
+        if ext == ".svg":
+            try:
+                ET.fromstring(data)
+            except ET.ParseError as e:
+                errors.append(f"{p}: SVG is not well-formed XML: {e}")
+            meta = svg_meta(data.decode("utf-8", "replace"))
+        elif ext == ".png":
+            meta = png_meta(data)
+        elif ext in (".jpg", ".jpeg"):
+            meta = jpeg_meta(data)
+        else:
+            meta = [f"{ext} can't be checked for metadata; strip it and add a check"]
+        if meta:
+            errors.append(f"{p}: image metadata: {', '.join(meta)}")
+
+    products = os.path.join(root, "products")
+    if os.path.isdir(products):
+        for prod in sorted(os.listdir(products)):
+            base = os.path.join("products", prod)
+            if not os.path.isdir(os.path.join(root, base)):
+                continue
+            for p in tracked:
+                if not p.startswith(base + "/"):
+                    continue
+                if not (p.endswith(".md") or p == base + "/brand.json"):
+                    continue
+                with open(os.path.join(root, p), encoding="utf-8", errors="replace") as f:
+                    text = f.read()
+                for ref in sorted(set(m.group(0) for m in ASSET_RE.finditer(text))):
+                    target = os.path.normpath(os.path.join(base, ref))
+                    if not target.startswith(base + os.sep) or not os.path.isfile(os.path.join(root, target)):
+                        errors.append(f"{p}: asset path {ref} not found at {target}")
+
+    for e in errors:
+        print(f"check: {e}", file=sys.stderr)
+    print(f"check: {len(tracked)} files, {len(errors)} problem(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))))
