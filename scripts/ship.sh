@@ -48,18 +48,19 @@ git fetch -q --tags origin main
 BASE="$(check_versions CHANGELOG.md "$(date +%y.%m)" "$@")" || die "fix CHANGELOG.md, then rerun"
 git ls-remote --exit-code --tags origin "refs/tags/$BASE" >/dev/null 2>&1 ||
   die "$BASE, the release this ship builds on, isn't tagged on origin. Ship it first."
-VERSIONS="$(printf '%s\n' "$@" | sort -t. -k1,1 -k2,2n -k3,3n)"
-NEWEST="$(printf '%s\n' "$VERSIONS" | tail -n 1)"
-for v in $VERSIONS; do
+VERSIONS=()
+while IFS= read -r v; do VERSIONS+=("$v"); done < <(printf '%s\n' "$@" | sort -t. -k1,1 -k2,2n -k3,3n)
+NEWEST="${VERSIONS[${#VERSIONS[@]} - 1]}"
+for v in "${VERSIONS[@]}"; do
   git rev-parse -q --verify "refs/tags/$v" >/dev/null && die "tag $v already exists locally"
   git ls-remote --exit-code --tags origin "refs/tags/$v" >/dev/null 2>&1 && die "tag $v already exists on origin"
 done
-# shellcheck disable=SC2086  # VERSIONS holds only checked vYY.MM.N values, split on purpose
-ISSUES="$(changelog_issues CHANGELOG.md $VERSIONS)"
-STRAY="$(stray_closing CHANGELOG.md $VERSIONS)"
+ISSUES=()
+while IFS= read -r n; do ISSUES+=("$n"); done < <(changelog_issues CHANGELOG.md "${VERSIONS[@]}")
+STRAY="$(stray_closing CHANGELOG.md "${VERSIONS[@]}")"
 [ -z "$STRAY" ] || die "the CHANGELOG sections use a closing keyword GitHub would act on: $(printf '%s' "$STRAY" | paste -sd, -). Reword it (\"see #N\")"
-[ -n "$ISSUES" ] || die "no (#N) issue in the CHANGELOG entries for $(printf '%s ' $VERSIONS)"
-echo "Shipping $(printf '%s ' $VERSIONS)from $BRANCH on $BASE; closes $(printf '#%s ' $ISSUES)"
+[ "${#ISSUES[@]}" -gt 0 ] || die "no (#N) issue in the CHANGELOG entries for ${VERSIONS[*]}"
+echo "Shipping ${VERSIONS[*]} from $BRANCH on $BASE; closes $(printf '#%s ' "${ISSUES[@]}")"
 
 step "2/5 Review gate and tests"
 scripts/ship-gate.sh push || exit 1
@@ -67,15 +68,16 @@ scripts/test.sh
 
 step "3/5 PR from $BRANCH, waiting for checks"
 NOTES=""
-for v in $(printf '%s\n' "$VERSIONS" | sort -t. -k1,1r -k2,2nr -k3,3nr); do
+for ((i = ${#VERSIONS[@]} - 1; i >= 0; i--)); do
+  v="${VERSIONS[i]}"
   NOTES="$NOTES## $v"$'\n'"$(changelog_section CHANGELOG.md "$v")"$'\n\n'
 done
-NOTES="$NOTES$(printf 'Closes #%s\n' $ISSUES)"
+NOTES="$NOTES$(printf 'Closes #%s\n' "${ISSUES[@]}")"
 git push -q -u origin "$BRANCH:$BRANCH"
 scripts/ship-gate.sh pr || exit 1
 REVIEW_NOTE="$(scripts/ship-gate.sh pr-body)" || die "no review record for HEAD"
 NOTES="$NOTES"$'\n\n'"$REVIEW_NOTE"
-TITLE="emruz-brand $(printf '%s\n' "$VERSIONS" | paste -sd' ' -)"
+TITLE="emruz-brand ${VERSIONS[*]}"
 PR="$(gh pr list --repo "$REPO" --head "$BRANCH" --base main --state open --json number --jq '.[0].number // ""')"
 if [ -n "$PR" ]; then
   gh pr edit "$PR" --repo "$REPO" --title "$TITLE" --body "$NOTES" >/dev/null
@@ -95,7 +97,7 @@ MERGE_SHA="$(gh pr view "$PR" --repo "$REPO" --json mergeCommit --jq '.mergeComm
 finish_by_hand() {
   echo "ship: PR #$PR is merged. Finish by hand after checking the merge commit on GitHub:" >&2
   local v
-  for v in $VERSIONS; do
+  for v in "${VERSIONS[@]}"; do
     echo "  git tag -a $v -m \"emruz-brand $v\" ${MERGE_SHA:-MERGE_COMMIT} && git push origin $v" >&2
   done
   exit 1
@@ -108,7 +110,7 @@ git branch -D "$BRANCH" >/dev/null 2>&1 || true
   echo "ship: ${MERGE_SHA:0:12} isn't the merge of ${HEAD_SHA:0:12}" >&2; finish_by_hand; }
 
 step "5/5 Tags and Releases"
-for v in $VERSIONS; do
+for v in "${VERSIONS[@]}"; do
   git tag -a "$v" -m "emruz-brand $v" "$MERGE_SHA" || finish_by_hand
   git push -q origin "refs/tags/$v" || finish_by_hand
   latest=false
@@ -119,4 +121,4 @@ for v in $VERSIONS; do
   echo "Released $v"
 done
 echo
-echo "emruz-brand $(printf '%s ' $VERSIONS)shipped: PR #$PR merged, tagged on ${MERGE_SHA:0:7}. Newest: $NEWEST."
+echo "emruz-brand ${VERSIONS[*]} shipped: PR #$PR merged, tagged on ${MERGE_SHA:0:7}. Newest: $NEWEST."

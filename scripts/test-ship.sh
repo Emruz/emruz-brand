@@ -55,11 +55,11 @@ log "$F" v26.12.7 v26.12.8 v26.12.6
 refuse "sections out of order" "$F" 26.12 v26.12.7 v26.12.8
 
 log "$F" v26.12.8 v26.12.7 v26.12.6
-[ "$(changelog_issues "$F" v26.12.7 v26.12.8 | paste -sd' ' -)" = "7 8" ] && ok "issues from entries, Consumers lines skipped" || bad "issues: $(changelog_issues "$F" v26.12.7 v26.12.8 | paste -sd' ' -)"
-[ "$(changelog_section "$F" v26.12.7 | head -n 1)" = "- Entry for v26.12.7 (#7, branch b, 2026-12-17): text." ] && ok "section body read" || bad "section body"
-[ -z "$(stray_closing "$F" v26.12.8)" ] && ok "no stray closing keyword" || bad "false stray closing keyword"
+if [ "$(changelog_issues "$F" v26.12.7 v26.12.8 | paste -sd' ' -)" = "7 8" ]; then ok "issues from entries, Consumers lines skipped"; else bad "issues: $(changelog_issues "$F" v26.12.7 v26.12.8 | paste -sd' ' -)"; fi
+if [ "$(changelog_section "$F" v26.12.7 | head -n 1)" = "- Entry for v26.12.7 (#7, branch b, 2026-12-17): text." ]; then ok "section body read"; else bad "section body"; fi
+if [ -z "$(stray_closing "$F" v26.12.8)" ]; then ok "no stray closing keyword"; else bad "false stray closing keyword"; fi
 printf '## v26.12.9\n- Thing (#9): fixes #3 and Closes Emruz/other#4.\n\n' | cat - "$F" >"$TMP/s.md"
-[ "$(stray_closing "$TMP/s.md" v26.12.9 | wc -l | tr -d ' ')" = 2 ] && ok "stray closing keywords found" || bad "stray: $(stray_closing "$TMP/s.md" v26.12.9)"
+if [ "$(stray_closing "$TMP/s.md" v26.12.9 | wc -l | tr -d ' ')" = 2 ]; then ok "stray closing keywords found"; else bad "stray: $(stray_closing "$TMP/s.md" v26.12.9)"; fi
 
 echo "ship rules self-test: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
