@@ -94,11 +94,18 @@ scripts/ship-gate.sh merge "$PR" || exit 1
 step "4/5 Merging PR #$PR"
 gh pr merge "$PR" --repo "$REPO" --merge --delete-branch --match-head-commit "$HEAD_SHA"
 MERGE_SHA="$(gh pr view "$PR" --repo "$REPO" --json mergeCommit --jq '.mergeCommit.oid // ""')"
+release_cmd() { # version, latest: a paste-ready Release command
+  printf "bash -c '. scripts/lib.sh && changelog_section CHANGELOG.md %s' | gh release create %s --repo %s --verify-tag --title %s --notes-file - --latest=%s" "$1" "$1" "$REPO" "$1" "$2"
+}
 finish_by_hand() {
-  echo "ship: PR #$PR is merged. Finish by hand after checking the merge commit on GitHub:" >&2
-  local v
+  local v sha latest
+  sha="${MERGE_SHA:-\"\$(gh pr view $PR --repo $REPO --json mergeCommit --jq .mergeCommit.oid)\"}"
+  echo "ship: PR #$PR is merged. Check its merge commit on GitHub, then from main finish by hand (skip any tag or Release that already exists):" >&2
   for v in "${VERSIONS[@]}"; do
-    echo "  git tag -a $v -m \"emruz-brand $v\" ${MERGE_SHA:-MERGE_COMMIT} && git push origin $v" >&2
+    latest=false
+    [ "$v" = "$NEWEST" ] && latest=true
+    echo "  git tag -a $v -m \"emruz-brand $v\" $sha && git push origin refs/tags/$v" >&2
+    echo "  $(release_cmd "$v" "$latest")" >&2
   done
   exit 1
 }
@@ -117,7 +124,7 @@ for v in "${VERSIONS[@]}"; do
   [ "$v" = "$NEWEST" ] && latest=true
   changelog_section CHANGELOG.md "$v" |
     gh release create "$v" --repo "$REPO" --verify-tag --title "$v" --notes-file - --latest="$latest" >/dev/null ||
-    die "tag $v is pushed but its Release failed: gh release create $v --repo $REPO --verify-tag --title $v --notes-file NOTES"
+    die "tag $v is pushed but its Release failed. From main: $(release_cmd "$v" "$latest")"
   echo "Released $v"
 done
 echo
