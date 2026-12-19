@@ -1,6 +1,6 @@
 # Emruz web style guide
 
-Source: brand-profile.md (local build, 2026-11-28). The owner confirmed nothing in the current look was a deliberate choice, so the three changes below were proposed and approved by the owner on 2026-11-28. Original values: secondary #4F46E5 (indigo) on /motiv and /kits; #F3E8FF on #AD46FF and white on #2B7FFF on the home page.
+Status: approved by owner, 2026-11-28.
 
 ## 1. Palette
 | Token | Hex | Role | Use | Don't |
@@ -18,20 +18,20 @@ Source: brand-profile.md (local build, 2026-11-28). The owner confirmed nothing 
 | --color-border | #E5E7EB | Card and input borders | | |
 | States | #DC2626 error, #16A34A success, #D97706 warning | Form and status messages | Always with an icon or text, not color alone | |
 
-In brand.json: colors.text is --color-text (#101828, headings), colors.body is --color-body (#4A5565, body copy) and colors.muted is --color-muted (#6A7282, captions and meta). Decided 2026-12-13 (#10): colors.muted is the muted color, not body text; before v26.12.6 it held #4A5565.
+In brand.json: colors.text is --color-text (#101828, headings), colors.body is --color-body (#4A5565, body copy) and colors.muted is --color-muted (#6A7282, captions and meta).
 
-**Approved 2026-11-28: one brand blue.** Motiv and the kits now use indigo (#4F46E5) where the rest of the site uses blue. Use --color-primary everywhere, so the ecosystem reads as one brand. Product identity comes from each product's logo and name, not a second button color.
+**One brand blue.** Use --color-primary everywhere, so the ecosystem reads as one brand. Product identity comes from each product's logo and name, not a second button color.
 
-**Approved 2026-11-28: fix two failing pairs on the home page.**
+**Avoid these pairs (fail contrast).**
 | Pair | Ratio | Fix |
 |---|---|---|
 | #F3E8FF text on #AD46FF | 3.49:1 | Use white text on #9810FA (5.54:1), or darken the band to #8200DB |
 | White text on #2B7FFF | 3.76:1 | Use #155DFC (5.25:1) for that band |
 
-**Approved 2026-11-28: one source of colors.** globals.css holds an older, unused set of CSS variables (--brand-primary #2563eb and others). Replace them with the tokens above and point the Tailwind theme at them, so a color changes in one place.
+**One source of colors.** Apps read these tokens from brand.json and point their theme at them, so a color changes in one place.
 
 ## 2. Type
-- Headings: Outfit, weight 600. Body: Source Sans 3, weight 400; 500 for buttons and labels. Both open source (SIL OFL), self-hosted as woff2 files (emruz.com: public/fonts, declared in globals.css). Fallback stack: `system-ui, -apple-system, "Segoe UI", Arial, sans-serif`.
+- Headings: Outfit, weight 600. Body: Source Sans 3, weight 400; 500 for buttons and labels. Both open source (SIL OFL), self-hosted as woff2 files. Fallback stack: `system-ui, -apple-system, "Segoe UI", Arial, sans-serif`.
 - Scale (size / line height, px):
   | Role | Mobile | Desktop |
   |---|---|---|
@@ -52,7 +52,7 @@ In brand.json: colors.text is --color-text (#101828, headings), colors.body is -
 - Density: airy for marketing pages; compact tables and lists in admin and portal pages.
 
 ## 4. Logo use
-- The Emruz wordmark (src/components/Logo.tsx) is drawn in currentColor: --color-primary on light backgrounds, white on --color-dark. No other colors.
+- The Emruz wordmark is drawn in currentColor: --color-primary on light backgrounds, white on --color-dark. No other colors.
 - Clear space: the height of the wordmark's "E" on every side. Minimum height: 20px on screen.
 - Product marks (Motiv logo) appear on their own product pages and next to the product name, never in place of the Emruz wordmark in the header.
 - Don't: recolor, stretch, add shadows or gradients, or place it on a busy photo.

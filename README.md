@@ -7,10 +7,11 @@ Shared brand config for Emruz products. This repo is the source of truth: consum
 | Path | What it is |
 |---|---|
 | `shared.json` | Values shared by every product. Read it for anything not specific to one product. |
-| `products/emruz/` | The Emruz brand on emruz.com. Source: the approved vault brand (tenants/emruz/projects/emruz-website/marketing/brand, approved 2026-12-04). |
+| `products/emruz/` | The Emruz brand on emruz.com. |
 | `products/motiv/` | Motiv and Motiv Brain. |
 | `CHANGELOG.md` | Releases, newest first. |
-| `LAUNCH/` | Repo rules and review records (see below). |
+| `LAUNCH/` | Repo tier and review records (see below). |
+| `.emruz/project.toml` | Tenant and slug of this repo's vault folder, where working notes, audits and research are kept. |
 | `scripts/` | Checks, tests, git hook installer, review gate and ship script (see below). |
 | `.githooks/` | Versioned git hooks, turned on by `scripts/install-hooks.sh`. |
 | `.github/workflows/pr-review-record.yml` | Checks each PR has its review record. |
@@ -23,19 +24,20 @@ Each product folder holds:
 | `identity.md` | Audience, positioning, attributes, personality, names as written. |
 | `voice.md` | How the product writes and speaks, with do and don't examples. |
 | `style-guide.md` | How colors, type, logos and components are used. |
-| `audit.md` | Audit of the existing brand and the owner's decisions (Motiv only). |
-| `assets/` | Logos, icons and audit images referenced by brand.json and the docs. Copied files record source and license in a `SOURCE.md` beside them. |
+| `assets/` | Logos and icons referenced by brand.json and the docs, with source and license in a `SOURCE.md` beside them. |
 
 New products follow the pattern in `products/motiv`.
+
+This repo is public and holds only the published brand. Working notes, audits, research, competitor notes and plans stay in the vault folder named in `.emruz/project.toml`.
+
+The logos, icons and marks in this repo are Emruz-owned and are not licensed for reuse. Consumers inside Emruz products may use them as the style guides describe.
 
 ## LAUNCH/
 
 | Path | What it is |
 |---|---|
-| `LAUNCH/repo-rules.md` | GitHub protections audit (repo-rules-audit): tier, results and the `gh` commands that fix gaps. |
-| `LAUNCH/ruleset-main.json` | The ruleset for main that `repo-rules.md` tells the owner to apply. |
+| `LAUNCH/repo-rules.md` | The repo's tier, read by repo-pr-review. The full audit is in the vault. |
 | `LAUNCH/reviews/<branch>.md` | One review record per branch (repo-pr-review), `/` in the branch name written as `-`. Committed alone as the branch's last commit. |
-| `LAUNCH/license-checklist.md` | Licences of the tools this repo uses (oss-license-audit). |
 
 ## Development
 
