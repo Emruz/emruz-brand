@@ -1,8 +1,7 @@
 <!-- schema: brand-voice/1 -->
 # Voice and tone: Motiv
 
-Status: approved by owner, 2026-12-09, with the four Motiv bans. Follows identity.md (approved 2026-12-09). Inherits the Emruz voice (emruz-website/marketing/brand/voice.md, approved 2026-12-04, read in place): its traits, vocabulary, mechanics and banned list apply to Motiv unless changed here. This file adds what is Motiv's own, chiefly how Odi speaks.
-Samples read 2026-12-09: emruz.com/motiv, emruz.com/motiv/security (browser), and Motiv UI strings from frontend/src on main (v0.37.4).
+Status: approved by owner, 2026-12-09. Follows identity.md. Inherits the Emruz voice (products/emruz/voice.md): its traits, vocabulary, mechanics and banned list apply to Motiv unless changed here. This file adds what is Motiv's own, chiefly how Odi speaks.
 
 ## 1. Voice traits
 ### Private, not paranoid (inherited)
@@ -38,7 +37,7 @@ Samples read 2026-12-09: emruz.com/motiv, emruz.com/motiv/security (browser), an
 - Voice commands: confirm in a few words, offer undo. "Action item added for Sam: send the deck. Undo" [invented example]
 - Never: jokes about the meeting, opinions on people, or speculation about intent.
 
-Example questions to use in marketing (the owner's own, 2026-12-09):
+Example questions to use in marketing:
 - "What commitments did I make this week?"
 - "The last time I met with this team I had an action item. What was it?"
 - "Bob asked a question a few minutes ago. What was it?"
@@ -71,7 +70,7 @@ As in the Emruz voice. Two additions:
 - "Failed to…" messages become "Couldn't…" plus what to do.
 
 ## 6. Banned words and AI tells
-The Emruz list applies in full, including the kit default list (ai-tells.md) and the owner's 2026-12-04 additions. Motiv additions (owner, 2026-12-09):
+The Emruz list applies in full. Motiv additions:
 | Word or phrase | Why |
 |---|---|
 | "your AI teammate", "AI coworker", "meet [name]" | Competitor formula (a named AI teammate); Odi is introduced by what it does |
@@ -84,11 +83,3 @@ As in the Emruz voice. For Odi:
 - Input placeholders: "Ask Odi about this meeting…", "Ask Odi across all your meetings…"
 - Suggested questions: written as the user would ask them, in first person.
 - Proposed edits: "Odi suggests: rename to 'Q1 pricing review'. Apply / Dismiss".
-
-## Samples read
-- /motiv: hero, overview, privacy, Free and Pro, Brain teaser, plans, questions.
-- /motiv/security: all sections.
-- UI strings (frontend/src): Odi placeholders, settings and help text, delete and rename messages, the Hey Motiv tour.
-
-## Routed
-- pm-kit or ux-kit: rename the UI strings above ("AI-powered meeting assistant", "Ask anything…", "Failed to…") when the Odi rename lands.
