@@ -3,7 +3,7 @@
 Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag and GitHub Release for each release use the same name (v26.12.3). Tags from before v26.12.4 in the v20YY.MM.# and motiv-v20YY.MM.# forms stay so existing pins resolve.
 
 ## v26.12.13
-- check.py root asset path forms (#20, branch fix/20-root-asset-forms, 2026-12-19): in the root README.md, asset paths after `./`, in a github.com (blob or raw) or raw.githubusercontent.com link into Emruz/emruz-brand, or after `vendor/emruz-brand/` are now checked, with the `products/...` part resolved from the repo root. shared.json is checked as its parsed string values instead of raw text, so JSON-escaped slashes are decoded and checked. scripts/test-check.sh adds a denial test for each form, a nested shared.json case and a passing case for all forms. README describes the wider check.
+- check.py root asset path forms (#20, branch fix/20-root-asset-forms, 2026-12-19): in the root README.md, asset paths after `./`, in a github.com or www.github.com (blob or raw) or raw.githubusercontent.com link into Emruz/emruz-brand (any ref, including a branch name with slashes), or after `vendor/emruz-brand/` are now checked, with the `products/...` part resolved from the repo root. shared.json is checked as its parsed string values instead of raw text, so JSON-escaped slashes are decoded and checked. scripts/test-check.sh adds a denial test for each form, a nested shared.json case and a passing case for all forms. README describes the wider check.
 - Consumers: none. No brand.json or shared.json key, value or asset path changed. No follow-up issues.
 
 ## v26.12.12

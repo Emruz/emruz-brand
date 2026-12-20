@@ -30,12 +30,13 @@ ASSET_TAIL = r"assets/[A-Za-z0-9_./-]*[A-Za-z0-9_-]\.(?:png|jpe?g|svg|gif|webp|i
 ASSET_RE = re.compile(ASSET_TAIL, re.I)
 # Root files name assets from the repo root, so take the whole path token,
 # including any products/<p>/ prefix. A ./ prefix, a link into this repo on
-# GitHub or a consumer's vendor/emruz-brand/ path may come before it; the
-# "path" group is the part checked from the repo root.
+# GitHub (the ref may hold slashes, as in a branch name) or a consumer's
+# vendor/emruz-brand/ path may come before it; the "path" group is the part
+# checked from the repo root.
 ROOT_PREFIX = (
     r"(?:\./"
-    r"|https?://github\.com/Emruz/emruz-brand/(?:blob|raw)/[^/\s()\[\]<>\"']+/"
-    r"|https?://raw\.githubusercontent\.com/Emruz/emruz-brand/[^/\s()\[\]<>\"']+/"
+    r"|https?://(?:www\.)?github\.com/Emruz/emruz-brand/(?:blob|raw)/[^\s()\[\]<>\"']+?/"
+    r"|https?://raw\.githubusercontent\.com/Emruz/emruz-brand/[^\s()\[\]<>\"']+?/"
     r"|vendor/emruz-brand/)"
 )
 ROOT_ASSET_RE = re.compile(
