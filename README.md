@@ -69,7 +69,7 @@ It checks that every JSON file parses, every SVG is well-formed, every asset pat
 scripts/ship.sh v26.12.7
 ```
 
-For a stack, list every version: `scripts/ship.sh v26.12.7 v26.12.8`. The script refuses versions that aren't the newest CHANGELOG sections, skip a number, aren't in the current month or already have a tag. It runs the review gate (`scripts/ship-gate.sh`) and the tests, pushes, opens or updates the PR with the CHANGELOG sections and `Closes #N`, waits for the checks, merges, then tags the merge commit and creates a GitHub Release per version. It stops at the first failure; rerun it after the fix.
+For a stack, list every version: `scripts/ship.sh v26.12.7 v26.12.8`. The script refuses versions that aren't the newest CHANGELOG sections, skip a number, aren't in the current month or already have a tag. It runs the review gate (`scripts/ship-gate.sh`) and the tests, pushes, opens or updates the PR with the CHANGELOG sections and `Closes #N` for each `(#N,` or `(#N)` in their entry lines (a hex color such as `(#155DFC` is not an issue), waits for the checks, merges, then tags the merge commit and creates a GitHub Release per version. It stops at the first failure; rerun it after the fix.
 
 Rollback: pushes to main are blocked, so a rollback is a revert on a branch and a PR. Consumers stay on their pinned tag; fix forward with a new release.
 
