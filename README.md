@@ -11,6 +11,7 @@ Shared brand config for Emruz products. This repo is the source of truth: consum
 | `products/motiv/` | Motiv and Motiv Brain. |
 | `products/motiv-maestro/` | Motiv Maestro. Same colors, fonts and web values as Motiv; its own name, identity, voice, logo and app icon (from v26.12.11). |
 | `CHANGELOG.md` | Releases, newest first. |
+| `CLAUDE.md` | Claude Code instructions. It imports the Emruz rules from the private emruz-hub repo, read from a checkout next to this one (`../emruz-hub`). |
 | `LAUNCH/` | Repo tier and review records (see below). |
 | `.emruz/project.toml` | Tenant and slug of this repo's vault folder, where working notes, audits and research are kept. |
 | `scripts/` | Checks, tests, git hook installer, review gate and ship script (see below). |

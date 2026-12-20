@@ -2,6 +2,10 @@
 
 Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag and GitHub Release for each release use the same name (v26.12.3). Tags from before v26.12.4 in the v20YY.MM.# and motiv-v20YY.MM.# forms stay so existing pins resolve.
 
+## v26.12.12
+- CLAUDE.md imports the Emruz rules (#17, branch feature/17-claude-md, 2026-12-19): new repo-root CLAUDE.md with three imports (../emruz-hub/rules/base.md, rules/projects/emruz-brand.md and rules/start.md), so Claude Code at the terminal loads the same rules as the Claude Project. The imports resolve only in a checkout next to emruz-hub; Claude Code asks once to approve them. README lists CLAUDE.md.
+- Consumers: none. No brand.json or shared.json key, value or asset path changed. No follow-up issues.
+
 ## v26.12.11
 - Motiv Maestro logo and app icon (#12, branch feature/12-maestro-icon, 2026-12-19): new products/motiv-maestro/assets/ with maestro-logo.svg (logo and app icon source), logo-on-light.png and logo-on-dark.png (896 px exports of the tile) and SOURCE.md (Emruz original artwork, all rights reserved). The mark is an M whose middle stroke is a teal check, white on a blue-to-navy tile (blue #155DFC to navy #0F172B), approved by the owner: same tile shape, white glyph and teal as Motiv's icon, told apart from it at 32 px by the blue tile and the M. brand.json logo.on_light and logo.on_dark now point at the PNGs. style-guide.md section 4 describes the files and use; section 1 keeps Maestro's icon gradient inside the icon. README pins examples to v26.12.11.
 - App icon source for motiv-maestro's icon script: products/motiv-maestro/assets/maestro-logo.svg. SVG, square, width and height 1024 with viewBox 0 0 1024 1024; transparent outside the tile; the tile is 896 px at a 64 px inset with a 200 px corner radius, so the padding is built in; no text, fonts, images or external references (gradients only). Pass it to `tauri icon` as is (Tauri CLI 2 accepts square SVG with transparency).
