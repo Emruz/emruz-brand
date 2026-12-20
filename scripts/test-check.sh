@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Self-test for scripts/check.py: a clean fixture repo passes, and each broken
 # fixture (bad JSON, malformed SVG, missing asset, image metadata, uncheckable
-# image type) must fail.
+# image type) must fail. Asset paths are checked in product docs and brand.json
+# and in the root README.md and shared.json.
 #   scripts/test-check.sh
 set -euo pipefail
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
@@ -60,7 +61,14 @@ d="$(case_dir pngtext)"; png "$d/products/demo/assets/logo.png" tEXt; expect 1 "
 d="$(case_dir pngexif)"; png "$d/products/demo/assets/logo.png" eXIf; expect 1 "PNG eXIf chunk fails" "$d"
 d="$(case_dir pngtime)"; png "$d/products/demo/assets/logo.png" tIME; expect 1 "PNG tIME chunk fails" "$d"
 d="$(case_dir jpegexif)"; printf '\xff\xd8\xff\xe1\x00\x04ab\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 1 "JPEG EXIF segment fails" "$d"
+d="$(case_dir jpegfill)"; printf '\xff\xd8\xff\xdb\x00\x04ab\xff\xff\xff\xe1\x00\x04ab\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 1 "JPEG EXIF segment after 0xFF fill bytes fails" "$d"
+d="$(case_dir jpegfillclean)"; printf '\xff\xd8\xff\xff\xdb\x00\x04ab\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 0 "JPEG with fill bytes and no metadata passes" "$d"
 d="$(case_dir jpegclean)"; printf '\xff\xd8\xff\xdb\x00\x04ab\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 0 "JPEG without metadata passes" "$d"
+d="$(case_dir rootok)"; printf 'Logo: products/demo/assets/logo.png\n' >"$d/README.md"; printf '{"logo": "products/demo/assets/mark.svg"}\n' >"$d/shared.json"; expect 0 "existing asset paths in README.md and shared.json pass" "$d"
+d="$(case_dir readmemissing)"; printf 'Logo: products/demo/assets/gone.png\n' >"$d/README.md"; expect 1 "missing asset in README.md fails" "$d"
+d="$(case_dir readmebare)"; printf 'Logo: assets/logo.png\n' >"$d/README.md"; expect 1 "README.md asset path not under products/ fails" "$d"
+d="$(case_dir sharedmissing)"; printf '{"logo": "products/demo/assets/gone.svg"}\n' >"$d/shared.json"; expect 1 "missing asset in shared.json fails" "$d"
+d="$(case_dir sharedescape)"; printf '{"logo": "products/demo/assets/../../../../x.png"}\n' >"$d/shared.json"; expect 1 "shared.json asset path leaving the repo fails" "$d"
 d="$(case_dir webp)"; printf 'RIFF' >"$d/products/demo/assets/x.webp"; expect 1 "uncheckable image type fails" "$d"
 d="$(case_dir ignored)"; printf 'x.webp\n' >"$d/.gitignore"; printf 'RIFF' >"$d/x.webp"; expect 0 "git-ignored files are skipped" "$d"
 

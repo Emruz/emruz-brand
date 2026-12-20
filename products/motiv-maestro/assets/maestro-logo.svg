@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Motiv Maestro app icon: an M whose middle stroke is a check -->
+  <defs>
+    <linearGradient id="maestro-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#155DFC"/>
+      <stop offset="1" stop-color="#0F172B"/>
+    </linearGradient>
+    <linearGradient id="maestro-check" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#maestro-bg)"/>
+  <!-- outer legs of the M -->
+  <path d="M300 700 V340 L404 470" fill="none" stroke="#FFFFFF" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M724 700 V340" fill="none" stroke="#FFFFFF" stroke-width="80" stroke-linecap="round"/>
+  <!-- check: the middle of the M -->
+  <path d="M404 470 L486 572 L724 340" fill="none" stroke="url(#maestro-check)" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
