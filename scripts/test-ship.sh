@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Self-test for the CHANGELOG rules scripts/ship.sh applies (scripts/lib.sh):
 # good stacks pass, and gaps, wrong order, wrong month, unknown or duplicate
-# versions, older-than-newest versions and stray closing keywords are refused.
+# versions, older-than-newest versions and stray closing keywords are refused,
+# and hex colors such as (#155DFC are not read as issue numbers.
 #   scripts/test-ship.sh
 set -euo pipefail
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
@@ -60,6 +61,11 @@ if [ "$(changelog_section "$F" v26.12.7 | head -n 1)" = "- Entry for v26.12.7 (#
 if [ -z "$(stray_closing "$F" v26.12.8)" ]; then ok "no stray closing keyword"; else bad "false stray closing keyword"; fi
 printf '## v26.12.9\n- Thing (#9): fixes #3 and Closes Emruz/other#4.\n\n' | cat - "$F" >"$TMP/s.md"
 if [ "$(stray_closing "$TMP/s.md" v26.12.9 | wc -l | tr -d ' ')" = 2 ]; then ok "stray closing keywords found"; else bad "stray: $(stray_closing "$TMP/s.md" v26.12.9)"; fi
+
+printf '## v26.12.9\n- Tile (#155DFC to #0F172B) and smile (#1E3A8A), fix (#9, branch b): text.\n- Icon (#12): text.\n\n' | cat - "$F" >"$TMP/h.md"
+if [ "$(changelog_issues "$TMP/h.md" v26.12.9 | paste -sd' ' -)" = "9 12" ]; then ok "hex colors in parentheses are not issues"; else bad "hex issues: $(changelog_issues "$TMP/h.md" v26.12.9 | paste -sd' ' -)"; fi
+printf '## v26.12.9\n- Tile (#155DFC to #0F172B), smile (#123456 navy): text.\n\n' | cat - "$F" >"$TMP/h.md"
+if [ -z "$(changelog_issues "$TMP/h.md" v26.12.9)" ]; then ok "hex-only section yields no issue"; else bad "hex-only issues: $(changelog_issues "$TMP/h.md" v26.12.9 | paste -sd' ' -)"; fi
 
 echo "ship rules self-test: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

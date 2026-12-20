@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Self-test for scripts/check.py: a clean fixture repo passes, and each broken
-# fixture (bad JSON, malformed SVG, missing asset, image metadata, uncheckable
-# image type) must fail. Asset paths are checked in product docs and brand.json
+# fixture (bad JSON, malformed SVG, missing asset, image metadata, C2PA
+# manifests, uncheckable image type) must fail. Asset paths are checked in product docs and brand.json
 # and in the root README.md (also after ./, repo links and vendor/emruz-brand/)
 # and shared.json (as parsed strings, so escaped slashes are decoded).
 #   scripts/test-check.sh
@@ -65,6 +65,12 @@ d="$(case_dir jpegexif)"; printf '\xff\xd8\xff\xe1\x00\x04ab\xff\xd9' >"$d/produ
 d="$(case_dir jpegfill)"; printf '\xff\xd8\xff\xdb\x00\x04ab\xff\xff\xff\xe1\x00\x04ab\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 1 "JPEG EXIF segment after 0xFF fill bytes fails" "$d"
 d="$(case_dir jpegfillclean)"; printf '\xff\xd8\xff\xff\xdb\x00\x04ab\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 0 "JPEG with fill bytes and no metadata passes" "$d"
 d="$(case_dir jpegclean)"; printf '\xff\xd8\xff\xdb\x00\x04ab\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 0 "JPEG without metadata passes" "$d"
+d="$(case_dir pngcabx)"; png "$d/products/demo/assets/logo.png" caBX; expect 1 "PNG caBX (C2PA) chunk fails" "$d"
+d="$(case_dir jpegapp11)"; printf '\xff\xd8\xff\xeb\x00\x06JP\x00\x00\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 1 "JPEG APP11 (JUMBF/C2PA) segment fails" "$d"
+d="$(case_dir jpegfillapp11)"; printf '\xff\xd8\xff\xdb\x00\x04ab\xff\xff\xeb\x00\x06JP\x00\x00\xff\xd9' >"$d/products/demo/assets/photo.jpg"; expect 1 "JPEG APP11 segment after 0xFF fill bytes fails" "$d"
+d="$(case_dir svgc2pa)"; printf '<svg xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest"><c2pa:manifest>AAAA</c2pa:manifest></svg>\n' >"$d/products/demo/assets/mark.svg"; expect 1 "SVG c2pa namespace and element fail" "$d"
+d="$(case_dir svgc2paprefix)"; printf '<svg xmlns="http://www.w3.org/2000/svg" xmlns:cr="http://c2pa.org/manifest"><cr:manifest>AAAA</cr:manifest></svg>\n' >"$d/products/demo/assets/mark.svg"; expect 1 "SVG c2pa namespace under another prefix fails" "$d"
+d="$(case_dir svgc2padefault)"; printf '<svg xmlns="http://www.w3.org/2000/svg"><manifest xmlns="http://c2pa.org/manifest">AAAA</manifest></svg>\n' >"$d/products/demo/assets/mark.svg"; expect 1 "SVG element in a default c2pa namespace fails" "$d"
 d="$(case_dir rootok)"; printf 'Logo: products/demo/assets/logo.png\n' >"$d/README.md"; printf '{"logo": "products/demo/assets/mark.svg"}\n' >"$d/shared.json"; expect 0 "existing asset paths in README.md and shared.json pass" "$d"
 d="$(case_dir readmemissing)"; printf 'Logo: products/demo/assets/gone.png\n' >"$d/README.md"; expect 1 "missing asset in README.md fails" "$d"
 d="$(case_dir readmebare)"; printf 'Logo: assets/logo.png\n' >"$d/README.md"; expect 1 "README.md asset path not under products/ fails" "$d"

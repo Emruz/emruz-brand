@@ -12,7 +12,9 @@
    into Emruz/emruz-brand, or vendor/emruz-brand/ before the path is allowed;
    shared.json is checked as its parsed string values.
 4. Committed images carry no metadata: PNG text, time and EXIF chunks,
-   JPEG EXIF/XMP/IPTC segments, SVG <metadata> or editor attributes.
+   JPEG EXIF/XMP/IPTC segments, SVG <metadata> or editor attributes, and no
+   C2PA (content credentials) manifest: PNG caBX chunks, JPEG APP11 (JUMBF)
+   segments, or any c2pa namespace, prefix or element in an SVG.
    Image types it can't inspect fail rather than pass unchecked.
 
 Files are those git tracks plus untracked ones not ignored, so a new file is
@@ -44,7 +46,7 @@ ROOT_ASSET_RE = re.compile(
 )
 ROOT_ASSET_FILES = ("README.md", "shared.json")
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
-PNG_META = {b"tEXt", b"zTXt", b"iTXt", b"tIME", b"eXIf"}
+PNG_META = {b"tEXt", b"zTXt", b"iTXt", b"tIME", b"eXIf", b"caBX"}
 SVG_EDITOR_NS = ("inkscape", "sodipodi", "adobe", "sketch", "figma", "illustrator")
 
 
@@ -89,6 +91,8 @@ def jpeg_meta(data):
         length = int.from_bytes(data[i + 2:i + 4], "big")
         if marker == 0xE1:
             found.append("APP1 (EXIF/XMP)")
+        elif marker == 0xEB:
+            found.append("APP11 (JUMBF/C2PA)")
         elif marker == 0xED:
             found.append("APP13 (IPTC)")
         elif marker == 0xFE:
@@ -104,6 +108,10 @@ def svg_meta(text):
     for ns in SVG_EDITOR_NS:
         if re.search(r"xmlns:" + ns + r"\b|\b" + ns + r":", text, re.I):
             found.append(ns + " attributes")
+    # C2PA manifests sit in a c2pa namespace (http://c2pa.org/...) under any
+    # prefix, so any mention of c2pa fails, inside <metadata> or not.
+    if re.search(r"c2pa", text, re.I):
+        found.append("C2PA manifest (c2pa)")
     return found
 
 

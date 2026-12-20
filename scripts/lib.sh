@@ -21,14 +21,15 @@ changelog_section() {
     END { for (i = 1; i <= last; i++) print line[i] }' "$1"
 }
 
-# changelog_issues FILE VERSION...: issue numbers from "(#N" in each section's
-# entry lines; "- Consumers" lines name other repos' issues and are skipped
+# changelog_issues FILE VERSION...: issue numbers from "(#N," or "(#N)" in each
+# section's entry lines, so a hex color such as "(#155DFC" is not read as an
+# issue; "- Consumers" lines name other repos' issues and are skipped
 changelog_issues() {
   local file="$1" v
   shift
   for v in "$@"; do changelog_section "$file" "$v"; done |
     grep -E '^- ' | grep -vE '^- Consumers' |
-    grep -oE '\(#[0123456789]+' | tr -d '(#' | sort -n -u
+    grep -oE '\(#[0123456789]+[,)]' | tr -d '(#,)' | sort -n -u
 }
 
 # next_after OLDER: true when NEWER follows OLDER with no gap

@@ -2,6 +2,14 @@
 
 Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag and GitHub Release for each release use the same name (v26.12.3). Tags from before v26.12.4 in the v20YY.MM.# and motiv-v20YY.MM.# forms stay so existing pins resolve.
 
+## v26.12.16
+- ship.sh no longer reads hex colors as issue numbers (#23, branch fix/23-hex-issue-numbers, 2026-12-19): changelog_issues in scripts/lib.sh takes an issue only from `(#N,` or `(#N)` in a section's entry lines, so a hex color in parentheses such as `(#155DFC to ...` is no longer read as issue 155 and closed by the ship PR. scripts/test-ship.sh adds two denial tests (hex colors beside real issues, and a section with only hex colors) that fail on the v26.12.15 lib.sh. README says which forms ship.sh reads.
+- Consumers: none. No brand.json or shared.json key, value or asset path changed. No follow-up issues.
+
+## v26.12.15
+- check.py flags C2PA manifests (#21, branch fix/21-c2pa-check, 2026-12-19): the image metadata check now fails on content-credential manifests, which can carry tool attribution: PNG caBX chunks, JPEG APP11 (JUMBF) segments, including after 0xFF fill bytes, and any c2pa namespace, prefix or element in an SVG, inside <metadata> or not. scripts/test-check.sh adds six denial tests (PNG caBX, JPEG APP11, APP11 after fill bytes, SVG c2pa prefix, c2pa namespace under another prefix, default c2pa namespace) that fail on the v26.12.14 check.py. README describes the wider check.
+- Consumers: none. No brand.json or shared.json key, value or asset path changed. No follow-up issues.
+
 ## v26.12.14
 - Motiv icon on the Maestro blue tile (#22, branch feature/22-motiv-blue-tile, 2026-12-19): products/motiv/assets/motiv-logo.svg tile gradient is now blue #155DFC to navy #0F172B, the same as Motiv Maestro's, and the smile stroke is deep blue #1E3A8A, replacing violet #4F46E5 to #7C3AED with smile #6D5AE6. Headphones, pill and teal ear cups are unchanged; motiv-tray.svg is monochrome and unchanged. logo-on-light.png and logo-on-dark.png are re-exported (896 px, the tile only, no metadata). Approved by the owner beside Maestro's icon at 32 and 48 px; the two are now told apart by the glyph. products/motiv/style-guide.md gives the new icon colors and no longer says colors.secondary #4F46E5 comes from the icon; products/motiv-maestro/style-guide.md says the two icons share the tile. brand.json and shared.json values are unchanged.
 - Consumers: motiv and motiv-brain regenerate their app icons from products/motiv/assets/motiv-logo.svg after a pin bump; emruz-website updates wherever it shows the Motiv logo. Follow-up issue in each of motiv, motiv-brain and emruz-website. No key, value or asset path changed.
