@@ -6,7 +6,7 @@ Status: approved by owner, 2026-12-09 (Odi pills and recording panel tabs in sec
 | Token | Hex | Role | Use | Don't |
 |---|---|---|---|---|
 | --color-primary | #155DFC | Buttons, links, key headings (Emruz master) | White text on it; links on white or #EFF6FF | Large areas behind body text on dark (3.40:1 on #0F172B) |
-| --color-secondary | #4F46E5 | Indigo from the icon; secondary buttons | White text on it | Next to primary in the same button group; the Odi pills and label (use #0F172B) |
+| --color-secondary | #4F46E5 | Indigo; secondary buttons | White text on it | Next to primary in the same button group; the Odi pills and label (use #0F172B) |
 | --color-accent | #14B8A6 | Motiv's teal: the icon, highlights on dark | On #0F172B (7.16:1); shapes on dark | Text or thin lines on white (2.49:1) |
 | --color-accent-on-light | #0F766E | Teal for text and small marks on light | On white (5.47:1) and #EFF6FF (5.03:1) | |
 | --color-accent-soft | #5EEAD4 | Light teal (icon) | Highlights on #0F172B (12.05:1) | On white |
@@ -15,7 +15,7 @@ Status: approved by owner, 2026-12-09 (Odi pills and recording panel tabs in sec
 | --color-text | #101828 | Body text | On white, light | |
 | --color-muted | #4A5565 | Captions, secondary text | On white (7.56:1) | |
 | --color-background | #FFFFFF | Page | | |
-Icon gradient (#4F46E5 to #7C3AED, ear cups #5EEAD4 to #14B8A6) stays inside the icon only. Violet #7C3AED is not a UI color.
+Icon tile gradient (#155DFC to #0F172B, smile #1E3A8A, ear cups #5EEAD4 to #14B8A6) stays inside the icon only. Motiv and Motiv Maestro share this tile; the glyph tells them apart (owner, 2026-12-19). Violet is not a UI color.
 
 ### Contrast
 | Foreground | Background | Ratio | Needs | Result |
