@@ -8,6 +8,9 @@
 3. Every asset path in products/<p>/brand.json and products/<p>/**/*.md
    exists under products/<p>/, and every asset path in the root README.md and
    shared.json exists, resolved from the repo root (products/<p>/assets/...).
+   In README.md a ./ prefix, a github.com or raw.githubusercontent.com link
+   into Emruz/emruz-brand, or vendor/emruz-brand/ before the path is allowed;
+   shared.json is checked as its parsed string values.
 4. Committed images carry no metadata: PNG text, time and EXIF chunks,
    JPEG EXIF/XMP/IPTC segments, SVG <metadata> or editor attributes.
    Image types it can't inspect fail rather than pass unchecked.
@@ -26,8 +29,18 @@ IMAGE_EXT = {".png", ".jpg", ".jpeg", ".svg", ".gif", ".webp", ".ico", ".tif", "
 ASSET_TAIL = r"assets/[A-Za-z0-9_./-]*[A-Za-z0-9_-]\.(?:png|jpe?g|svg|gif|webp|ico|pdf|woff2?|ttf|otf)\b"
 ASSET_RE = re.compile(ASSET_TAIL, re.I)
 # Root files name assets from the repo root, so take the whole path token,
-# including any products/<p>/ prefix.
-ROOT_ASSET_RE = re.compile(r"(?<![A-Za-z0-9_./-])(?:products/[A-Za-z0-9_-]+/)?" + ASSET_TAIL, re.I)
+# including any products/<p>/ prefix. A ./ prefix, a link into this repo on
+# GitHub or a consumer's vendor/emruz-brand/ path may come before it; the
+# "path" group is the part checked from the repo root.
+ROOT_PREFIX = (
+    r"(?:\./"
+    r"|https?://github\.com/Emruz/emruz-brand/(?:blob|raw)/[^/\s()\[\]<>\"']+/"
+    r"|https?://raw\.githubusercontent\.com/Emruz/emruz-brand/[^/\s()\[\]<>\"']+/"
+    r"|vendor/emruz-brand/)"
+)
+ROOT_ASSET_RE = re.compile(
+    r"(?<![A-Za-z0-9_./-])" + ROOT_PREFIX + r"?(?P<path>(?:products/[A-Za-z0-9_-]+/)?" + ASSET_TAIL + r")", re.I
+)
 ROOT_ASSET_FILES = ("README.md", "shared.json")
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
 PNG_META = {b"tEXt", b"zTXt", b"iTXt", b"tIME", b"eXIf"}
@@ -93,6 +106,31 @@ def svg_meta(text):
     return found
 
 
+def json_strings(value):
+    """Every string value in parsed JSON, so escaped slashes (\\/) are decoded."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for v in value.values():
+            yield from json_strings(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from json_strings(v)
+
+
+def root_asset_refs(p, text):
+    """(ref, path) pairs for asset paths in a root file. JSON is checked as its
+    parsed strings, not raw text; JSON that doesn't parse is reported elsewhere."""
+    if p.endswith(".json"):
+        try:
+            texts = list(json_strings(json.loads(text)))
+        except ValueError:
+            return []
+    else:
+        texts = [text]
+    return sorted({(m.group(0), m.group("path")) for t in texts for m in ROOT_ASSET_RE.finditer(t)})
+
+
 def main(root):
     errors = []
     tracked = files(root)
@@ -148,8 +186,8 @@ def main(root):
             continue
         with open(os.path.join(root, p), encoding="utf-8", errors="replace") as f:
             text = f.read()
-        for ref in sorted(set(m.group(0) for m in ROOT_ASSET_RE.finditer(text))):
-            target = os.path.normpath(ref)
+        for ref, path in root_asset_refs(p, text):
+            target = os.path.normpath(path)
             if target.startswith(os.pardir) or os.path.isabs(target) or not os.path.isfile(os.path.join(root, target)):
                 errors.append(f"{p}: asset path {ref} not found at {target}")
 

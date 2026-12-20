@@ -57,7 +57,7 @@ Run the tests on every branch:
 scripts/test.sh
 ```
 
-It checks that every JSON file parses, every SVG is well-formed, every asset path in `brand.json`, the product docs, the root `README.md` and `shared.json` exists (root files name assets from the repo root, as `products/<product>/assets/...`), and no image carries metadata (PNG text, time or EXIF chunks; JPEG EXIF, XMP or IPTC; SVG `<metadata>` or editor attributes). Image types it can't inspect fail. It also runs self-tests that prove each check refuses bad input.
+It checks that every JSON file parses, every SVG is well-formed, every asset path in `brand.json`, the product docs, the root `README.md` and `shared.json` exists (root files name assets from the repo root, as `products/<product>/assets/...`, optionally after `./`, a github.com or raw.githubusercontent.com link into this repo, or `vendor/emruz-brand/`; `shared.json` is checked as its parsed string values, so escaped slashes count), and no image carries metadata (PNG text, time or EXIF chunks; JPEG EXIF, XMP or IPTC; SVG `<metadata>` or editor attributes). Image types it can't inspect fail. It also runs self-tests that prove each check refuses bad input.
 
 ## Shipping
 
