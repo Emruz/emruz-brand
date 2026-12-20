@@ -9,7 +9,7 @@ Shared brand config for Emruz products. This repo is the source of truth: consum
 | `shared.json` | Values shared by every product. Read it for anything not specific to one product. |
 | `products/emruz/` | The Emruz brand on emruz.com. |
 | `products/motiv/` | Motiv and Motiv Brain. |
-| `products/motiv-maestro/` | Motiv Maestro. Same colors, fonts and web values as Motiv; its own name, identity and voice. Logo and app icon from v26.12.11. |
+| `products/motiv-maestro/` | Motiv Maestro. Same colors, fonts and web values as Motiv; its own name, identity, voice, logo and app icon (from v26.12.11). |
 | `CHANGELOG.md` | Releases, newest first. |
 | `LAUNCH/` | Repo tier and review records (see below). |
 | `.emruz/project.toml` | Tenant and slug of this repo's vault folder, where working notes, audits and research are kept. |
@@ -133,7 +133,7 @@ Pin a release as a git submodule at `vendor/emruz-brand` and read the files at b
 
 ```
 git submodule add https://github.com/Emruz/emruz-brand.git vendor/emruz-brand
-git -C vendor/emruz-brand checkout v26.12.10
+git -C vendor/emruz-brand checkout v26.12.11
 git add .gitmodules vendor/emruz-brand
 ```
 
@@ -143,7 +143,7 @@ To bump:
 
 ```
 git -C vendor/emruz-brand fetch --tags
-git -C vendor/emruz-brand checkout v26.12.10
+git -C vendor/emruz-brand checkout v26.12.11
 git add vendor/emruz-brand
 ```
 
