@@ -9,6 +9,7 @@ Shared brand config for Emruz products. This repo is the source of truth: consum
 | `shared.json` | Values shared by every product. Read it for anything not specific to one product. |
 | `products/emruz/` | The Emruz brand on emruz.com. |
 | `products/motiv/` | Motiv and Motiv Brain. |
+| `products/motiv-maestro/` | Motiv Maestro. Same colors, fonts and web values as Motiv; its own name, identity and voice. Logo and app icon from v26.12.11. |
 | `CHANGELOG.md` | Releases, newest first. |
 | `LAUNCH/` | Repo tier and review records (see below). |
 | `.emruz/project.toml` | Tenant and slug of this repo's vault folder, where working notes, audits and research are kept. |
@@ -86,7 +87,7 @@ How and where each value is used, with contrast ratios, is in the product's styl
 | Field | Meaning |
 |---|---|
 | `customer` | Brand name as written. |
-| `site` | Canonical URL. |
+| `site` | Canonical URL. Empty means no page yet (Motiv Maestro). |
 | `author`, `footer` | Author and footer text. Empty in every product today; usage not yet defined. |
 | `assistant_name` | Motiv only, deprecated. Use `shared.json`. |
 | `colors.primary` | Links, primary buttons, focus rings. |
@@ -105,8 +106,8 @@ How and where each value is used, with contrast ratios, is in the product's styl
 | `web.type_scale` | Font size / line height in px per text style. |
 | `web.font_stack` | Full CSS font-family values with fallbacks. |
 | `web.max_width` | Maximum content width. |
-| `web.accent_on_light` | Motiv only. Accent shade that passes contrast as text on light backgrounds. |
-| `web.accent_soft` | Motiv only. Light accent for highlights on dark; not on white. |
+| `web.accent_on_light` | Motiv and Motiv Maestro. Accent shade that passes contrast as text on light backgrounds. |
+| `web.accent_soft` | Motiv and Motiv Maestro. Light accent for highlights on dark; not on white. |
 
 ## Versions and tags
 
@@ -119,11 +120,20 @@ How and where each value is used, with contrast ratios, is in the product's styl
 
 ## Consuming
 
+Consumers:
+
+| Repo | How it reads the brand |
+|---|---|
+| emruz-website | Pins a release as the submodule; reads `products/emruz`. |
+| motiv, motiv-brain | Pin a release as the submodule; read `products/motiv`. |
+| motiv-maestro | Pins a release as the submodule; reads `products/motiv` today and moves to `products/motiv-maestro` with its pin to v26.12.11 or later. |
+| emruz-kits, emruz-kb | Reference the brand in docs only; no submodule. |
+
 Pin a release as a git submodule at `vendor/emruz-brand` and read the files at build time. Never fetch them at runtime: apps must work offline.
 
 ```
 git submodule add https://github.com/Emruz/emruz-brand.git vendor/emruz-brand
-git -C vendor/emruz-brand checkout v26.12.3
+git -C vendor/emruz-brand checkout v26.12.10
 git add .gitmodules vendor/emruz-brand
 ```
 
@@ -133,7 +143,7 @@ To bump:
 
 ```
 git -C vendor/emruz-brand fetch --tags
-git -C vendor/emruz-brand checkout v26.12.3
+git -C vendor/emruz-brand checkout v26.12.10
 git add vendor/emruz-brand
 ```
 

@@ -2,6 +2,10 @@
 
 Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag and GitHub Release for each release use the same name (v26.12.3). Tags from before v26.12.4 in the v20YY.MM.# and motiv-v20YY.MM.# forms stay so existing pins resolve.
 
+## v26.12.10
+- Motiv Maestro brand folder (#13, branch feature/13-maestro-brand, 2026-12-19): new products/motiv-maestro with brand.json, identity.md, voice.md and style-guide.md, approved by the owner. Maestro inherits Motiv's colors, fonts and web values as they are; it has its own name ("Motiv Maestro", then "Maestro"), identity, voice and no assistant. brand.json uses products/motiv's key layout with the same values, customer "Motiv Maestro", empty site, author and footer, and empty logo paths; it has no assistant_name (shared.json holds it). The logo, app icon and assets/ folder come in v26.12.11. README lists the folder and the consumers, notes empty site and the accent keys Maestro shares, and pins examples to v26.12.10.
+- Consumers: motiv-maestro reads products/motiv-maestro/brand.json instead of products/motiv/brand.json (same keys and values today); follow-up issue in motiv-maestro. No key, value or asset path changed for emruz-website, motiv or motiv-brain.
+
 ## v26.12.9
 - check.py gaps from the #14 review (#16, branch fix/16-check-gaps, 2026-12-19): the JPEG metadata scan skips 0xFF fill bytes before a marker, so an EXIF segment after fill bytes is no longer missed; asset paths in the root README.md and shared.json are checked, resolved from the repo root (products/<product>/assets/...), and fail if missing or outside the repo. scripts/test-check.sh adds denial tests for both, plus passing cases for a clean JPEG with fill bytes and valid root paths. README describes the wider check.
 - Consumers: none. No brand.json or shared.json key, value or asset path changed. No follow-up issues.
