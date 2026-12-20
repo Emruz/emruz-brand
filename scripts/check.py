@@ -6,7 +6,8 @@
 1. Every *.json parses (brand.json, shared.json and any other).
 2. Every *.svg is well-formed XML and carries no editor metadata.
 3. Every asset path in products/<p>/brand.json and products/<p>/**/*.md
-   exists under products/<p>/.
+   exists under products/<p>/, and every asset path in the root README.md and
+   shared.json exists, resolved from the repo root (products/<p>/assets/...).
 4. Committed images carry no metadata: PNG text, time and EXIF chunks,
    JPEG EXIF/XMP/IPTC segments, SVG <metadata> or editor attributes.
    Image types it can't inspect fail rather than pass unchecked.
@@ -22,7 +23,12 @@ import sys
 import xml.etree.ElementTree as ET
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".svg", ".gif", ".webp", ".ico", ".tif", ".tiff", ".heic", ".avif", ".bmp"}
-ASSET_RE = re.compile(r"assets/[A-Za-z0-9_./-]*[A-Za-z0-9_-]\.(?:png|jpe?g|svg|gif|webp|ico|pdf|woff2?|ttf|otf)\b", re.I)
+ASSET_TAIL = r"assets/[A-Za-z0-9_./-]*[A-Za-z0-9_-]\.(?:png|jpe?g|svg|gif|webp|ico|pdf|woff2?|ttf|otf)\b"
+ASSET_RE = re.compile(ASSET_TAIL, re.I)
+# Root files name assets from the repo root, so take the whole path token,
+# including any products/<p>/ prefix.
+ROOT_ASSET_RE = re.compile(r"(?<![A-Za-z0-9_./-])(?:products/[A-Za-z0-9_-]+/)?" + ASSET_TAIL, re.I)
+ROOT_ASSET_FILES = ("README.md", "shared.json")
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
 PNG_META = {b"tEXt", b"zTXt", b"iTXt", b"tIME", b"eXIf"}
 SVG_EDITOR_NS = ("inkscape", "sodipodi", "adobe", "sketch", "figma", "illustrator")
@@ -57,7 +63,12 @@ def jpeg_meta(data):
     if not data.startswith(b"\xff\xd8"):
         return ["not a JPEG"]
     found, i = [], 2
-    while i + 4 <= len(data) and data[i] == 0xFF:
+    while i < len(data) and data[i] == 0xFF:
+        # Any number of 0xFF fill bytes may come before a marker.
+        while i + 1 < len(data) and data[i + 1] == 0xFF:
+            i += 1
+        if i + 4 > len(data):
+            break
         marker = data[i + 1]
         if marker in (0xD9, 0xDA):
             break
@@ -131,6 +142,16 @@ def main(root):
                     target = os.path.normpath(os.path.join(base, ref))
                     if not target.startswith(base + os.sep) or not os.path.isfile(os.path.join(root, target)):
                         errors.append(f"{p}: asset path {ref} not found at {target}")
+
+    for p in ROOT_ASSET_FILES:
+        if p not in tracked:
+            continue
+        with open(os.path.join(root, p), encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        for ref in sorted(set(m.group(0) for m in ROOT_ASSET_RE.finditer(text))):
+            target = os.path.normpath(ref)
+            if target.startswith(os.pardir) or os.path.isabs(target) or not os.path.isfile(os.path.join(root, target)):
+                errors.append(f"{p}: asset path {ref} not found at {target}")
 
     for e in errors:
         print(f"check: {e}", file=sys.stderr)

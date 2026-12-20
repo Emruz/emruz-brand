@@ -2,6 +2,10 @@
 
 Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag and GitHub Release for each release use the same name (v26.12.3). Tags from before v26.12.4 in the v20YY.MM.# and motiv-v20YY.MM.# forms stay so existing pins resolve.
 
+## v26.12.9
+- check.py gaps from the #14 review (#16, branch fix/16-check-gaps, 2026-12-19): the JPEG metadata scan skips 0xFF fill bytes before a marker, so an EXIF segment after fill bytes is no longer missed; asset paths in the root README.md and shared.json are checked, resolved from the repo root (products/<product>/assets/...), and fail if missing or outside the repo. scripts/test-check.sh adds denial tests for both, plus passing cases for a clean JPEG with fill bytes and valid root paths. README describes the wider check.
+- Consumers: none. No brand.json or shared.json key, value or asset path changed. No follow-up issues.
+
 ## v26.12.8
 - Public repo holds published brand only (#18, branch feature/18-public-cleanup, 2026-12-18): working notes, inputs, panel and audit notes, planned features, competitor notes and code-path references moved out of products/emruz and products/motiv identity, voice and style-guide docs into the vault folder; products/motiv/audit.md and assets/audit/ removed; LAUNCH/repo-rules.md cut to the tier repo-pr-review reads, with LAUNCH/ruleset-main.json and LAUNCH/license-checklist.md removed; review records in the repo hold only the header the gate parses (feature-14-review-gate.md trimmed), with full records in the vault; .emruz/project.toml added (tenant emruz, slug emruz-brand); products/motiv/assets/SOURCE.md records the logo source and licence; README says the repo is public, brand only, and the marks are not licensed for reuse. Earlier CHANGELOG entries no longer link private repos or name vault paths; consumer follow-ups are named by repo only.
 - Consumers: none. No brand.json or shared.json key, value or asset path that a build reads changed. Docs that linked products/motiv/audit.md or assets/audit/ no longer resolve; none found in consumers.
