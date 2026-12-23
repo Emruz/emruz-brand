@@ -14,7 +14,9 @@
 #      CHANGELOG sections, numbered in order with no gaps, in this month, and
 #      built on a release that is tagged on origin; no tag exists yet; the git
 #      hooks are on; the working tree is clean.
-#   2. Review gate (scripts/ship-gate.sh push) and local tests (scripts/test.sh).
+#   2. Review gate (scripts/ship-gate.sh push), local tests (scripts/test.sh) and
+#      the attribution check (scripts/attribution_check.py) on the branch's
+#      commits, tracked files, images, release notes and PR body.
 #   3. Push, the gate again (ship-gate.sh pr), open or update the PR to main with
 #      the CHANGELOG sections, "Closes #N" for each issue in them, and the review
 #      note. ship-gate.sh merge waits for the checks and refuses on any failure.
@@ -62,21 +64,27 @@ STRAY="$(stray_closing CHANGELOG.md "${VERSIONS[@]}")"
 [ "${#ISSUES[@]}" -gt 0 ] || die "no (#N) issue in the CHANGELOG entries for ${VERSIONS[*]}"
 echo "Shipping ${VERSIONS[*]} from $BRANCH on $BASE; closes $(printf '#%s ' "${ISSUES[@]}")"
 
-step "2/5 Review gate and tests"
+step "2/5 Review gate, tests and attribution"
 scripts/ship-gate.sh push || exit 1
 scripts/test.sh
-
-step "3/5 PR from $BRANCH, waiting for checks"
+python3 scripts/attribution_check.py all --base origin/main || die "attribution check failed (above); nothing was pushed"
 NOTES=""
 for ((i = ${#VERSIONS[@]} - 1; i >= 0; i--)); do
   v="${VERSIONS[i]}"
-  NOTES="$NOTES## $v"$'\n'"$(changelog_section CHANGELOG.md "$v")"$'\n\n'
+  SECTION="$(changelog_section CHANGELOG.md "$v")"
+  printf '%s\n' "$SECTION" | python3 scripts/attribution_check.py text - ||
+    die "the release notes for $v carry attribution (above); nothing was pushed"
+  NOTES="$NOTES## $v"$'\n'"$SECTION"$'\n\n'
 done
 NOTES="$NOTES$(printf 'Closes #%s\n' "${ISSUES[@]}")"
-git push -q -u origin "$BRANCH:$BRANCH"
-scripts/ship-gate.sh pr || exit 1
 REVIEW_NOTE="$(scripts/ship-gate.sh pr-body)" || die "no review record for HEAD"
 NOTES="$NOTES"$'\n\n'"$REVIEW_NOTE"
+printf '%s\n' "$NOTES" | python3 scripts/attribution_check.py text - ||
+  die "the PR body carries attribution (above); nothing was pushed"
+
+step "3/5 PR from $BRANCH, waiting for checks"
+git push -q -u origin "$BRANCH:$BRANCH"
+scripts/ship-gate.sh pr || exit 1
 TITLE="emruz-brand ${VERSIONS[*]}"
 PR="$(gh pr list --repo "$REPO" --head "$BRANCH" --base main --state open --json number --jq '.[0].number // ""')"
 if [ -n "$PR" ]; then

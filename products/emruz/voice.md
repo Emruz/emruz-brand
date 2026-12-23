@@ -1,6 +1,6 @@
 # Voice and tone: Emruz (emruz.com)
 
-Status: approved by owner, 2026-12-04. Follows identity.md.
+Status: approved by owner, 2026-12-04; section 7 (social) approved 2026-12-22. Follows identity.md.
 
 ## 1. Voice traits
 ### Private, not paranoid
@@ -38,8 +38,9 @@ Status: approved by owner, 2026-12-04. Follows identity.md.
 | Errors | Plain, no blame, what to do | Up to two sentences | "Too many tries. Please wait an hour and try again." |
 | Success | Short, confirms what happened | One line | "Your place is reserved. We'll email you before we charge your card." [invented example] |
 | Billing and pricing | Exact, nothing hidden | Price, period, renewal, cancel | "Renews every month until you cancel. Cancel any time." |
-| Security and data | Factual, checkable | As long as needed, in lists | "Pro checks in with emruz.com using only your subscription ID and a random device ID." |
+| Security and data | Factual, checkable | As long as needed, in lists | "Pro checks in with emruz.com using your subscription ID, a random device ID, a lease ID, the Motiv version and your OS." |
 | Sales pages | Direct, specific, no hype | Headline under 10 words; body 2 to 3 sentences | "Every new AI chat starts from zero. Yours won't have to." |
+| Social posts and profiles | Plain, one idea, no hype | By channel, see section 7 | "Motiv records Teams, Zoom and Google Meet with no bot in the call." [invented example] |
 | Support replies | Personal, first name, own the issue | Short paragraphs | "Thanks for the details. The licence check failed because..." [invented example] |
 | Release notes | What changed and why it matters | One line per change | "Speaker names now carry over from the meeting invite." [invented example] |
 
@@ -108,3 +109,41 @@ More bans:
 - Empty states: say what will appear and how to make it appear, with one button.
 - Tooltips: one sentence, no period if a fragment, never essential information.
 - Links: say where they go ("Read the Motiv privacy policy →"), never "Learn more" alone.
+
+## 7. Social posts and profiles
+Emruz posts as "we". The voice traits, vocabulary and bans above all apply; this section adds what changes on social.
+
+### Every channel
+- One idea per post. The first line says what the post is about and makes sense alone, because feeds cut the rest.
+- Claims come from the Proof table in identity.md or a source linked in the post. Anything not shipped is labeled "coming soon", with no date.
+- Say where the data goes when the post is about privacy: what stays on the computer and what a cloud provider gets.
+- No emoji, no exclamation marks, no all caps, no threads or "part 1 of 5" hooks.
+- No engagement bait ("Agree?", "Comment YES", "Tag someone who"). Ask a question only when we want the answer and will reply.
+- No customer names, quotes or numbers without written permission. No competitor names.
+- Hashtags: up to three on LinkedIn, Instagram and TikTok, none elsewhere, each word capitalized so screen readers read it (#MeetingNotes).
+- Every image has alt text and every video has captions. Screenshots show made-up meetings only.
+- Replies: first name, answer first, one or two sentences. Move account, billing and security details to email or the contact form. Correct our own mistakes in the open.
+
+### Posts by channel
+| Channel | Tone | Length | Example |
+|---|---|---|---|
+| LinkedIn | A senior practitioner explaining one thing to a peer | 60 to 150 words, short paragraphs | "Motiv records Teams, Zoom and Google Meet calls with no bot in the meeting. Recording and transcription run on your computer. For summaries, you pick a local model or a cloud provider. If you pick a cloud provider, it gets the transcript text and meeting details such as participant names. It never gets your audio." [invented example, shortened] |
+| X | Direct, one fact and one link | One post, under 240 characters | "Motiv records Teams, Zoom and Google Meet with no bot in the call. Your audio stays on your computer. macOS, Windows and Linux." [invented example] |
+| YouTube | Calm walkthrough: show the step, then say why | Title under 60 characters; description opens with one or two sentences | Title: "Record a Teams call with no bot, using Motiv". Description: "A call from start to summary, recorded and transcribed on one computer." [invented example] |
+| Instagram | Plain and visual; the image carries the point | Image text under 10 words; caption one to three sentences | Image: "Your audio stays on your computer." Caption: "Motiv records and transcribes meetings on your own computer. You choose the AI that writes the summary." [invented example] |
+| Facebook | A little warmer, for people who don't follow AI tools; no jargon | Two to four sentences | "If you take notes in meetings, Motiv can do it for you. It records the call on your own computer and writes a summary you can copy or email. It's free to start." [invented example] |
+| TikTok | Spoken and quick; the first sentence says what you'll see | Video under 45 seconds; caption one sentence | Spoken: "This is a Zoom call being recorded with no bot in it." Caption: "Motiv records from your own computer, so nothing joins the call." [invented example] |
+
+### Profiles
+Say what Emruz makes, then the one fact that sets it apart, then the platforms or link. Same facts everywhere, cut to fit. No slogans, no founder biography, no planned products. The name is "Emruz" and the picture is the mark (style-guide.md section 4).
+
+| Channel | Field and limit (characters) | Text |
+|---|---|---|
+| LinkedIn | Page tagline, 120 | "Private AI tools. Motiv records and transcribes your meetings on your own computer, then summarizes them." |
+| X | Bio, 160 | "We make Motiv. It records and transcribes your meetings on your own computer, then writes the summary. macOS, Windows and Linux." |
+| YouTube | Channel description, 1,000 | "Short walkthroughs of Motiv and Emruz kits. Motiv records and transcribes your meetings on your own computer, with no bot in the call. The meetings in our videos are made up." |
+| Instagram | Bio, 150 | "Motiv records and transcribes your meetings on your own computer. No bot joins the call. macOS, Windows and Linux." |
+| Facebook | Page intro, 101 | "Private AI tools. Motiv records and transcribes your meetings on your own computer." |
+| TikTok | Bio, 80 | "Meeting notes made on your own computer. macOS, Windows and Linux." |
+
+Limits checked 2026-12-22 in published guides, not in each app; check the field when you save.

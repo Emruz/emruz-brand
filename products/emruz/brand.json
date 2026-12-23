@@ -25,8 +25,8 @@
     }
   },
   "logo": {
-    "on_light": "",
-    "on_dark": ""
+    "on_light": "assets/logo-on-light.png",
+    "on_dark": "assets/logo-on-dark.png"
   },
   "shape": {
     "corner": "rounded"

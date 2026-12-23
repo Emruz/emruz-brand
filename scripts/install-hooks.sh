@@ -2,7 +2,7 @@
 # Turn on the repo's git hooks (from repo-pr-review). Run once per clone:
 #   scripts/install-hooks.sh
 # Points git at .githooks/, which is versioned, so hook updates arrive with a pull.
-#   pre-commit  gitleaks on staged changes
+#   pre-commit  gitleaks on staged changes, no metadata in staged images
 #   pre-push    no pushes to main, no force pushes
 set -eu
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "run inside a git repo" >&2; exit 1; }

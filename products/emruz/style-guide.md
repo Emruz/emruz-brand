@@ -1,6 +1,6 @@
 # Emruz web style guide
 
-Status: approved by owner, 2026-11-28.
+Status: approved by owner, 2026-11-28; mark color approved 2026-12-22.
 
 ## 1. Palette
 | Token | Hex | Role | Use | Don't |
@@ -53,10 +53,14 @@ In brand.json: colors.text is --color-text (#101828, headings), colors.body is -
 
 ## 4. Logo use
 - The Emruz wordmark is drawn in currentColor: --color-primary on light backgrounds, white on --color-dark. No other colors.
-- Clear space: the height of the wordmark's "E" on every side. Minimum height: 20px on screen.
+- Clear space: the height of the wordmark's "E" on every side; around the mark, a quarter of its height. Minimum wordmark height: 20px on screen.
 - Product marks (Motiv logo) appear on their own product pages and next to the product name, never in place of the Emruz wordmark in the header.
 - Don't: recolor, stretch, add shadows or gradients, or place it on a busy photo.
-- Open: PNG exports on light and on dark for decks.
+- The mark is the three strokes of the wordmark's "E". It follows the same color rule: --color-primary on light backgrounds, white on --color-dark.
+- Which one to use: the wordmark wherever it can be at least 20px high and there is room for its shape (3.6 times as wide as it is high): headers, footers, decks, documents and social images. The mark where the space is square or too small for the wordmark: profile pictures, favicons and app tiles. Minimum mark size: 16px.
+- Profile pictures: the white mark on a solid --color-primary background (5.25:1), centered, at most 60% of the picture's width so a round crop never cuts it.
+- Don't put the mark and the wordmark side by side; the wordmark already contains the mark.
+- Files: `assets/emruz-wordmark.svg` and `assets/emruz-mark.svg` (vector, blue; set the fill to white for dark), `assets/logo-on-light.png` (blue) and `assets/logo-on-dark.png` (white), both with transparent backgrounds.
 
 ## 5. Imagery and icons
 - Icons: Lucide line icons, 2px stroke, 16 to 24px, in --color-body or --color-primary.

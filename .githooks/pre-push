@@ -5,8 +5,11 @@
 #
 # Git passes one line per ref on stdin:
 #   <local ref> <local sha> <remote ref> <remote sha>
-PROTECTED="${PROTECTED_BRANCHES:-main master}"
+# PROTECTED_BRANCHES can only add branches; main and master are always protected.
+PROTECTED="main master ${PROTECTED_BRANCHES:-}"
 fail=0
+# Branch names are split on spaces below; never expand them as file globs.
+set -f
 
 while read -r _ local_sha remote_ref remote_sha; do
   [ -n "$remote_ref" ] || continue

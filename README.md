@@ -7,16 +7,17 @@ Shared brand config for Emruz products. This repo is the source of truth: consum
 | Path | What it is |
 |---|---|
 | `shared.json` | Values shared by every product. Read it for anything not specific to one product. |
-| `products/emruz/` | The Emruz brand on emruz.com. |
+| `products/emruz/` | The Emruz brand on emruz.com and its social profiles, with the wordmark and mark files (from v26.12.18). |
 | `products/motiv/` | Motiv and Motiv Brain. |
 | `products/motiv-maestro/` | Motiv Maestro. Same colors, fonts and web values as Motiv; its own name, identity, voice, logo and app icon (from v26.12.11). |
 | `CHANGELOG.md` | Releases, newest first. |
 | `CLAUDE.md` | Claude Code instructions. It imports the Emruz rules from the private emruz-hub repo, read from a checkout next to this one (`../emruz-hub`). |
 | `LAUNCH/` | Repo tier and review records (see below). |
-| `.emruz/project.toml` | Tenant and slug of this repo's vault folder, where working notes, audits and research are kept. |
+| `.emruz/project.toml` | Tenant and slug of this repo's vault folder, where working notes, audits and research are kept, and `[attribution]`: the only author allowed on commits and the files the attribution check skips. |
 | `scripts/` | Checks, tests, git hook installer, review gate and ship script (see below). |
 | `.githooks/` | Versioned git hooks, turned on by `scripts/install-hooks.sh`. |
 | `.github/workflows/pr-review-record.yml` | Checks each PR has its review record. |
+| `.github/workflows/tests.yml` | Runs `scripts/test.sh` on every PR. |
 
 Each product folder holds:
 
@@ -49,7 +50,7 @@ After cloning, turn on the git hooks once:
 scripts/install-hooks.sh
 ```
 
-The pre-commit hook runs gitleaks on staged changes; the pre-push hook refuses pushes to main and force pushes. Needs gitleaks: `brew install gitleaks`.
+The pre-commit hook runs gitleaks on staged changes and stops a commit that stages an image or document carrying metadata; the pre-push hook refuses pushes to main or master and force pushes. `PROTECTED_BRANCHES` can add protected branches, never remove main or master. Needs python3 and gitleaks: `brew install gitleaks`.
 
 Run the tests on every branch:
 
@@ -57,7 +58,19 @@ Run the tests on every branch:
 scripts/test.sh
 ```
 
-It checks that every JSON file parses, every SVG is well-formed, every asset path in `brand.json`, the product docs, the root `README.md` and `shared.json` exists (root files name assets from the repo root, as `products/<product>/assets/...`, optionally after `./`, a github.com, www.github.com or raw.githubusercontent.com link into this repo (any ref), or `vendor/emruz-brand/`; `shared.json` is checked as its parsed string values, so escaped slashes count), and no image carries metadata (PNG text, time or EXIF chunks; JPEG EXIF, XMP or IPTC; SVG `<metadata>` or editor attributes) or C2PA content credentials (PNG `caBX` chunks, JPEG APP11 segments, or any `c2pa` namespace or element in an SVG). Image types it can't inspect fail. It also runs self-tests that prove each check refuses bad input.
+It checks that every JSON file parses, every SVG is well-formed, every asset path in `brand.json`, the product docs, the root `README.md` and `shared.json` exists (root files name assets from the repo root, as `products/<product>/assets/...`, optionally after `./`, a github.com, www.github.com or raw.githubusercontent.com link into this repo (any ref), or `vendor/emruz-brand/`; `shared.json` is checked as its parsed string values, so escaped slashes count), and no image carries metadata (PNG text, time or EXIF chunks; JPEG EXIF, XMP or IPTC; SVG `<metadata>` or editor attributes) or C2PA content credentials (PNG `caBX` chunks, JPEG APP11 segments, or any `c2pa` namespace or element in an SVG). Image types it can't inspect fail. It then runs the image check below over every committed image, and self-tests that prove each check, the review gate, the git hooks and the ship script refuse bad input. CI runs it on every PR.
+
+### Images
+
+Copying, converting or generating an image can add metadata, so a clean source proves nothing. Any step that exports, copies or generates an image runs the image check on its output before it is committed:
+
+```
+python3 scripts/attribution_check.py binaries products/motiv/assets/logo-on-light.png
+```
+
+It refuses text, EXIF, XMP, IPTC and C2PA metadata in PNG, ICO, ICNS, JPEG, GIF, WebP and SVG files, tool stamps in PDF and Office files, and any comment in an SVG. Notes about the artwork go in the `SOURCE.md` beside it. The check never strips anything: export the file again from its source.
+
+`scripts/ship-gate.sh`, `scripts/attribution_check.py`, `scripts/make_fixtures.py`, `scripts/test-attribution-images.sh`, `scripts/test-gate-hooks.sh`, `.githooks/pre-commit` and `.githooks/pre-push` are copies from emruz-kits. Make changes there first, then re-sync.
 
 ## Shipping
 
@@ -69,7 +82,7 @@ It checks that every JSON file parses, every SVG is well-formed, every asset pat
 scripts/ship.sh v26.12.7
 ```
 
-For a stack, list every version: `scripts/ship.sh v26.12.7 v26.12.8`. The script refuses versions that aren't the newest CHANGELOG sections, skip a number, aren't in the current month or already have a tag. It runs the review gate (`scripts/ship-gate.sh`) and the tests, pushes, opens or updates the PR with the CHANGELOG sections and `Closes #N` for each `(#N,` or `(#N)` in their entry lines (a hex color such as `(#155DFC` is not an issue), waits for the checks, merges, then tags the merge commit and creates a GitHub Release per version. It stops at the first failure; rerun it after the fix.
+For a stack, list every version: `scripts/ship.sh v26.12.7 v26.12.8`. The script refuses versions that aren't the newest CHANGELOG sections, skip a number, aren't in the current month or already have a tag. It runs the review gate (`scripts/ship-gate.sh`, which also refuses untracked files), the tests and the attribution check (commits, tracked files, images, release notes and PR body), pushes, opens or updates the PR with the CHANGELOG sections and `Closes #N` for each `(#N,` or `(#N)` in their entry lines (a hex color such as `(#155DFC` is not an issue), waits for the checks, merges, then tags the merge commit and creates a GitHub Release per version. It stops at the first failure; rerun it after the fix.
 
 Rollback: pushes to main are blocked, so a rollback is a revert on a branch and a PR. Consumers stay on their pinned tag; fix forward with a new release.
 

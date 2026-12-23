@@ -21,7 +21,10 @@
 # gh pr merge then refuses if GitHub really blocks it). A check counts as done once
 # it has a conclusion. Any failed check stops the merge.
 #   SHIP_CHECK_TIMEOUT  seconds to wait for checks (default 1800)
-#   SHIP_CHECK_INTERVAL seconds between polls (default 15)
+#   SHIP_CHECK_INTERVAL seconds between polls (default 15, at least 5)
+# push, pr and merge refuse uncommitted changes and untracked files.
+# Repos install this as scripts/ship-gate.sh (repo-pr-review Install mode) and
+# re-sync it from emruz-kits when it changes; local edits go back here first.
 set -uo pipefail
 
 REVIEW_DIR=LAUNCH/reviews
@@ -34,7 +37,19 @@ RE_NUM='^[0123456789]+$'
 die() { echo "ship-gate: $*" >&2; exit 1; }
 usage() { echo "usage: scripts/ship-gate.sh push | pr | pr-body | merge <pr> | record <commit> <branch>" >&2; exit 2; }
 
-ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || die "run inside a git repo"
+# Checked up front, so a bad value refuses before any step runs.
+CHECK_TIMEOUT="${SHIP_CHECK_TIMEOUT:-1800}"
+CHECK_INTERVAL="${SHIP_CHECK_INTERVAL:-15}"
+[[ $CHECK_TIMEOUT =~ $RE_COUNT ]] || die "SHIP_CHECK_TIMEOUT must be a number of seconds, got: $CHECK_TIMEOUT"
+[[ $CHECK_INTERVAL =~ $RE_COUNT ]] || die "SHIP_CHECK_INTERVAL must be a number of seconds, got: $CHECK_INTERVAL"
+# A shorter interval polls the GitHub API in a tight loop
+[ "$((10#$CHECK_INTERVAL))" -ge 5 ] || die "SHIP_CHECK_INTERVAL must be at least 5 seconds, got: $CHECK_INTERVAL"
+
+# The repo this script is in, not the one the current folder is in. A copy
+# outside any repo (ship.sh runs main's copy from a temporary folder) uses the
+# current folder's repo.
+ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel 2>/dev/null)" ||
+  ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || die "run from a git repo"
 cd "$ROOT" || exit 1
 
 record_path() { # branch -> path
@@ -57,8 +72,9 @@ check_record() {
   [[ $rec =~ $RE_SHA ]] || die "$file: missing or malformed 'Commit:' line"
   [[ $crit =~ $RE_COUNT ]] || die "$file: missing or malformed 'Critical:' line"
   parent="$(git rev-parse -q --verify "$head^1" 2>/dev/null)" || parent=""
-  [ -n "$parent" ] && [ "$rec" = "$parent" ] ||
+  if [ -z "$parent" ] || [ "$rec" != "$parent" ]; then
     die "$file reviewed ${rec:0:12}, but the commit before ${head:0:12} is ${parent:0:12}. Code changed since the review; run repo-pr-review again."
+  fi
   # --no-renames: a deleted file must show up, even when the record looks like it
   changed="$(git diff --no-renames --name-only "$parent" "$head")"
   [ "$changed" = "$file" ] ||
@@ -78,6 +94,10 @@ cmd_push() {
   local branch head file
   branch="$(current_branch)" || exit 1
   [ -z "$(git status --porcelain --untracked-files=no)" ] || die "uncommitted changes to tracked files; commit or stash them"
+  local untracked
+  untracked="$(git ls-files --others --exclude-standard --directory --no-empty-directory)"
+  [ -z "$untracked" ] ||
+    die "untracked files; commit them, ignore them or move them out of the repo:"$'\n'"$(printf '%s\n' "$untracked" | sed 's/^/  /')"
   head="$(git rev-parse HEAD)"
   file="$(check_record "$head" "$branch")" || exit 1
   echo "ship-gate: review record OK ($file, HEAD ${head:0:12})"
@@ -146,10 +166,8 @@ POLL_JQ='"STATE \(.mergeStateStatus) \(.headRefOid)",
 
 # wait_checks <pr> <head>: returns when the PR is mergeable, dies on a failure or the time limit
 wait_checks() {
-  local pr="$1" head="$2" timeout="${SHIP_CHECK_TIMEOUT:-1800}" interval="${SHIP_CHECK_INTERVAL:-15}"
+  local pr="$1" head="$2" timeout="$CHECK_TIMEOUT" interval="$CHECK_INTERVAL"
   local start now elapsed out state oid total passed failed waiting errors=0 settled=0 required missing
-  [[ $timeout =~ $RE_NUM ]] || die "SHIP_CHECK_TIMEOUT must be a number of seconds, got: $timeout"
-  [[ $interval =~ $RE_NUM ]] || die "SHIP_CHECK_INTERVAL must be a number of seconds, got: $interval"
   # Required checks from the ruleset on main. One that hasn't reported yet (or never
   # starts, like a workflow that fails to load) counts as waiting, not as passed.
   required="$(gh api "repos/{owner}/{repo}/rules/branches/main" \
@@ -186,8 +204,8 @@ wait_checks() {
       CLEAN)
         echo "ship-gate: checks passed and PR $pr is mergeable"
         return 0 ;;
-      DIRTY) die "PR $pr has merge conflicts with main. Rebase the branch on main, push, and ship again." ;;
-      BEHIND) die "PR $pr is behind main and the ruleset needs it up to date. Rebase on main and push (don't use Update branch on GitHub), then ship again." ;;
+      DIRTY) die "PR $pr has merge conflicts with main. Merge main into the branch (git fetch origin && git merge origin/main), fix the conflicts, push, and ship again." ;;
+      BEHIND) die "PR $pr is behind main and the ruleset needs it up to date. Merge main into the branch (git fetch origin && git merge origin/main) and push (don't use Update branch on GitHub), then ship again." ;;
       DRAFT) die "PR $pr is a draft. Mark it ready for review, then ship again." ;;
     esac
     # Every check done and none failed, but GitHub isn't showing CLEAN: accept on the second poll
