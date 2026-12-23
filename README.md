@@ -7,7 +7,7 @@ Shared brand config for Emruz products. This repo is the source of truth: consum
 | Path | What it is |
 |---|---|
 | `shared.json` | Values shared by every product. Read it for anything not specific to one product. |
-| `products/emruz/` | The Emruz brand on emruz.com. |
+| `products/emruz/` | The Emruz brand on emruz.com and its social profiles, with the wordmark and mark files (from v26.12.18). |
 | `products/motiv/` | Motiv and Motiv Brain. |
 | `products/motiv-maestro/` | Motiv Maestro. Same colors, fonts and web values as Motiv; its own name, identity, voice, logo and app icon (from v26.12.11). |
 | `CHANGELOG.md` | Releases, newest first. |
