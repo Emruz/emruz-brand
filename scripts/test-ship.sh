@@ -2,7 +2,10 @@
 # Self-test for the CHANGELOG rules scripts/ship.sh applies (scripts/lib.sh):
 # good stacks pass, and gaps, wrong order, wrong month, unknown or duplicate
 # versions, older-than-newest versions and stray closing keywords are refused,
-# and hex colors such as (#155DFC are not read as issue numbers.
+# and hex colors such as (#155DFC are not read as issue numbers. Then runs
+# scripts/ship.sh in throwaway repos (local origin, stub gh and tests) to prove
+# it stops before the push on attribution in a commit, the release notes or the
+# PR body, and pushes without it.
 #   scripts/test-ship.sh
 set -euo pipefail
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
@@ -66,6 +69,73 @@ printf '## v26.12.9\n- Tile (#155DFC to #0F172B) and smile (#1E3A8A), fix (#9, b
 if [ "$(changelog_issues "$TMP/h.md" v26.12.9 | paste -sd' ' -)" = "9 12" ]; then ok "hex colors in parentheses are not issues"; else bad "hex issues: $(changelog_issues "$TMP/h.md" v26.12.9 | paste -sd' ' -)"; fi
 printf '## v26.12.9\n- Tile (#155DFC to #0F172B), smile (#123456 navy): text.\n\n' | cat - "$F" >"$TMP/h.md"
 if [ -z "$(changelog_issues "$TMP/h.md" v26.12.9)" ]; then ok "hex-only section yields no issue"; else bad "hex-only issues: $(changelog_issues "$TMP/h.md" v26.12.9 | paste -sd' ' -)"; fi
+
+# ship.sh itself: attribution stops it before anything is pushed.
+SRC="$PWD"
+MONTH="$(date +%y.%m)"
+V1="v$MONTH.1"
+V2="v$MONTH.2"
+mkdir -p "$TMP/bin"
+cat >"$TMP/bin/gh" <<'SH'
+#!/bin/sh
+case "$1 $2" in
+  "repo view") echo t/t ;;
+esac
+exit 0
+SH
+chmod +x "$TMP/bin/gh"
+TOOL=Cursor # split from the phrase below, so this file passes the check itself
+LINE="Generated with $TOOL"
+
+g() { # dir, git args: no hooks or fsmonitor, a fixed test identity
+  local d="$1"
+  shift
+  git -C "$d" -c core.hooksPath=/dev/null -c core.fsmonitor= -c commit.gpgsign=false -c tag.gpgsign=false \
+    -c user.name=Test -c user.email=test@example.invalid "$@"
+}
+
+ship_case() { # name, want-text, want-pushed(yes|no), commit trailer, changelog text, finding title
+  local name="$1" want="$2" want_pushed="$3" trailer="$4" entry="$5" title="$6" d out pushed=no
+  d="$(mktemp -d "$TMP/ship.XXXXXX")"
+  git init -q --bare "$d/origin.git"
+  mkdir -p "$d/r/scripts" "$d/r/.githooks" "$d/r/.emruz" "$d/r/LAUNCH/reviews"
+  g "$d/r" init -q
+  g "$d/r" checkout -q -b main
+  cp "$SRC/scripts/ship.sh" "$SRC/scripts/lib.sh" "$SRC/scripts/ship-gate.sh" "$SRC/scripts/attribution_check.py" "$d/r/scripts/"
+  cp "$SRC/.githooks/pre-push" "$d/r/.githooks/"
+  printf '#!/bin/sh\nexit 0\n' >"$d/r/scripts/test.sh"
+  chmod +x "$d/r/scripts/test.sh"
+  # CHANGELOG.md and the record are ignored here so only the text checks can catch them.
+  printf '[attribution]\nauthor_name = "Test"\nauthor_email = "test@example.invalid"\nignore = ["scripts/attribution_check.py", "CHANGELOG.md", "LAUNCH/*"]\n' >"$d/r/.emruz/project.toml"
+  log "$d/r/CHANGELOG.md" "$V1"
+  g "$d/r" add -A
+  g "$d/r" commit -q -m base
+  g "$d/r" tag -a "$V1" -m "$V1"
+  g "$d/r" remote add origin "$d/origin.git"
+  g "$d/r" push -q origin main "refs/tags/$V1"
+  g "$d/r" checkout -q -b feature/t
+  log "$d/r/CHANGELOG.md" "$V2" "$V1"
+  [ -z "$entry" ] || { sed "s/^- Entry for $V2.*/&\\
+- $entry/" "$d/r/CHANGELOG.md" >"$d/c" && cp "$d/c" "$d/r/CHANGELOG.md"; }
+  g "$d/r" add -A
+  g "$d/r" commit -q -m "work (#2)${trailer:+
+
+$trailer}"
+  printf 'Commit: %s\nCritical: 0\nHigh: 0\nMedium: 0\nLow: 1\n\n## Findings\n| ID | Sev | Title | Location | Fix |\n|---|---|---|---|---|\n| L-1 | Low | %s | a:1 | none |\n' \
+    "$(g "$d/r" rev-parse HEAD)" "$title" >"$d/r/LAUNCH/reviews/feature-t.md"
+  g "$d/r" add -A
+  g "$d/r" commit -q -m record
+  git -C "$d/r" config core.hooksPath .githooks
+  out="$(PATH="$TMP/bin:$PATH" "$d/r/scripts/ship.sh" "$V2" 2>&1)" || true
+  git -C "$d/origin.git" rev-parse -q --verify refs/heads/feature/t >/dev/null && pushed=yes
+  if [ "$pushed" = "$want_pushed" ] && grep -qF -- "$want" <<<"$out"; then ok "$name"
+  else bad "$name (pushed: $pushed)"; printf '%s\n' "$out" | sed 's/^/     /'; fi
+}
+
+ship_case "ship.sh pushes a branch with no attribution" "PR created but its number" yes "" "" "plain title"
+ship_case "ship.sh stops before the push on a commit trailer" "attribution check failed" no "Co-Authored-By: $TOOL <bot@example.invalid>" "" "plain title"
+ship_case "ship.sh stops before the push on attribution in release notes" "release notes for $V2 carry attribution" no "" "$LINE" "plain title"
+ship_case "ship.sh stops before the push on attribution in the PR body" "the PR body carries attribution" no "" "" "$LINE"
 
 echo "ship rules self-test: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

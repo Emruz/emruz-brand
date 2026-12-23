@@ -1,0 +1,23 @@
+# Runs scripts/test.sh on every pull request: repo checks, the image metadata
+# check over every committed image, and the self-tests that prove the checks,
+# the review gate, the git hooks and the ship script refuse bad input.
+# No secrets. Job name is the check name: tests.
+name: Tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run scripts/test.sh
+        run: scripts/test.sh
