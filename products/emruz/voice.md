@@ -38,7 +38,7 @@ Status: approved by owner, 2026-12-04; section 7 (social) approved 2026-12-22. F
 | Errors | Plain, no blame, what to do | Up to two sentences | "Too many tries. Please wait an hour and try again." |
 | Success | Short, confirms what happened | One line | "Your place is reserved. We'll email you before we charge your card." [invented example] |
 | Billing and pricing | Exact, nothing hidden | Price, period, renewal, cancel | "Renews every month until you cancel. Cancel any time." |
-| Security and data | Factual, checkable | As long as needed, in lists | "Pro checks in with emruz.com using only your subscription ID and a random device ID." |
+| Security and data | Factual, checkable | As long as needed, in lists | "Pro checks in with emruz.com using your subscription ID, a random device ID, a lease ID, the Motiv version and your OS." |
 | Sales pages | Direct, specific, no hype | Headline under 10 words; body 2 to 3 sentences | "Every new AI chat starts from zero. Yours won't have to." |
 | Social posts and profiles | Plain, one idea, no hype | By channel, see section 7 | "Motiv records Teams, Zoom and Google Meet with no bot in the call." [invented example] |
 | Support replies | Personal, first name, own the issue | Short paragraphs | "Thanks for the details. The licence check failed because..." [invented example] |
@@ -127,7 +127,7 @@ Emruz posts as "we". The voice traits, vocabulary and bans above all apply; this
 ### Posts by channel
 | Channel | Tone | Length | Example |
 |---|---|---|---|
-| LinkedIn | A senior practitioner explaining one thing to a peer | 60 to 150 words, short paragraphs | "Motiv records Teams, Zoom and Google Meet calls with no bot in the meeting. Recording and transcription run on your computer. For summaries, you pick a local model or a cloud provider. If you pick a cloud provider, it gets the transcript text and participant names. It never gets your audio." [invented example, shortened] |
+| LinkedIn | A senior practitioner explaining one thing to a peer | 60 to 150 words, short paragraphs | "Motiv records Teams, Zoom and Google Meet calls with no bot in the meeting. Recording and transcription run on your computer. For summaries, you pick a local model or a cloud provider. If you pick a cloud provider, it gets the transcript text and meeting details such as participant names. It never gets your audio." [invented example, shortened] |
 | X | Direct, one fact and one link | One post, under 240 characters | "Motiv records Teams, Zoom and Google Meet with no bot in the call. Your audio stays on your computer. macOS, Windows and Linux." [invented example] |
 | YouTube | Calm walkthrough: show the step, then say why | Title under 60 characters; description opens with one or two sentences | Title: "Record a Teams call with no bot, using Motiv". Description: "A call from start to summary, recorded and transcribed on one computer." [invented example] |
 | Instagram | Plain and visual; the image carries the point | Image text under 10 words; caption one to three sentences | Image: "Your audio stays on your computer." Caption: "Motiv records and transcribes meetings on your own computer. You choose the AI that writes the summary." [invented example] |
@@ -139,7 +139,7 @@ Say what Emruz makes, then the one fact that sets it apart, then the platforms o
 
 | Channel | Field and limit (characters) | Text |
 |---|---|---|
-| LinkedIn | Page tagline, 120 | "Private AI tools. Motiv records, transcribes and summarizes your meetings on your own computer." |
+| LinkedIn | Page tagline, 120 | "Private AI tools. Motiv records and transcribes your meetings on your own computer, then summarizes them." |
 | X | Bio, 160 | "We make Motiv. It records and transcribes your meetings on your own computer, then writes the summary. macOS, Windows and Linux." |
 | YouTube | Channel description, 1,000 | "Short walkthroughs of Motiv and Emruz kits. Motiv records and transcribes your meetings on your own computer, with no bot in the call. The meetings in our videos are made up." |
 | Instagram | Bio, 150 | "Motiv records and transcribes your meetings on your own computer. No bot joins the call. macOS, Windows and Linux." |

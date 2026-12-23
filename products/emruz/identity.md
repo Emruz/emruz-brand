@@ -41,8 +41,8 @@ Emruz talks like a senior practitioner who builds tools for people like himself:
 | Claim | Source |
 |---|---|
 | Motiv records Teams, Zoom and Google Meet with no bot, on macOS, Windows and Linux | emruz.com/motiv |
-| Recordings, transcripts and voiceprints never leave the machine; only transcript text goes to a cloud provider the user picks | emruz.com/motiv |
-| No analytics; Pro checks in with only a subscription ID and a random device ID | emruz.com/motiv |
+| Recordings and voiceprints never leave the computer. With a local model, meetings stay there too; a cloud provider the user picks gets transcript text, meeting details such as participant names, and Assistant questions, never audio | emruz.com/security |
+| No analytics; Pro checks in with a subscription ID, a random device ID, a lease ID, the Motiv version and the OS | emruz.com/security |
 | Lifetime Pro keeps working after support ends | emruz.com/motiv |
 | Prices: Motiv Pro $9 / $99 / $299; kits $49 to $79, all kits $149 | emruz.com/motiv, emruz.com/kits |
 | Motiv Brain is in development, with no date | emruz.com/motiv/brain |
