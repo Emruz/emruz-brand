@@ -12,7 +12,7 @@ Shared brand config for Emruz products. This repo is the source of truth: consum
 | `products/motiv-maestro/` | Motiv Maestro. Same colors, fonts and web values as Motiv; its own name, identity, voice, logo and app icon (from v26.12.11). |
 | `CHANGELOG.md` | Releases, newest first. |
 | `CLAUDE.md` | Claude Code instructions. It imports the Emruz rules from the private emruz-hub repo, read from a checkout next to this one (`../emruz-hub`). |
-| `LAUNCH/` | Repo tier and review records (see below). |
+| `LAUNCH/` | Review records (see below). |
 | `.emruz/project.toml` | Tenant and slug of this repo's vault folder, where working notes, audits and research are kept, and `[attribution]`: the only author allowed on commits and the files the attribution check skips. |
 | `scripts/` | Checks, tests, git hook installer, review gate and ship script (see below). |
 | `.githooks/` | Versioned git hooks, turned on by `scripts/install-hooks.sh`. |
@@ -39,8 +39,9 @@ The logos, icons and marks in this repo are Emruz-owned and are not licensed for
 
 | Path | What it is |
 |---|---|
-| `LAUNCH/repo-rules.md` | The repo's tier, read by repo-pr-review. The full audit is in the vault. |
 | `LAUNCH/reviews/<branch>.md` | One review record per branch (repo-pr-review), `/` in the branch name written as `-`. Committed alone as the branch's last commit. |
+
+Records hold only the header the review gate reads. The full records, and the repo's tier and rules audit that repo-pr-review reads, are in the vault.
 
 ## Development
 

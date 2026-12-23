@@ -2,6 +2,10 @@
 
 Releases are numbered vYY.MM.#: two-digit year and month, then the issue number within that month. The git tag and GitHub Release for each release use the same name (v26.12.3). Tags from before v26.12.4 in the v20YY.MM.# and motiv-v20YY.MM.# forms stay so existing pins resolve.
 
+## v26.12.19
+- Tier-only LAUNCH/repo-rules.md removed (#28, branch feature/28-remove-rules-stub, 2026-12-22): repo-pr-review reads the repo's tier and visibility from the vault since emruz-kits v26.12.14, so the stub is no longer needed. LAUNCH/ now holds only the review records. README no longer lists the file and says where the tier, the rules audit and the full review records are.
+- Consumers: none. No brand.json or shared.json key, value or asset path changed. No follow-up issues.
+
 ## v26.12.18
 - Emruz logo files and social voice (#30, branch feature/30-emruz-logo-social, 2026-12-22): new products/emruz/assets/ with emruz-wordmark.svg and emruz-mark.svg (the artwork emruz.com uses today, same paths and view boxes, in brand blue #155DFC), logo-on-light.png (#155DFC) and logo-on-dark.png (white), both 3078 x 856 px exports of the wordmark with transparent backgrounds, and SOURCE.md. brand.json logo.on_light and logo.on_dark, empty until now, point at the PNGs. style-guide.md section 4 covers the mark: brand blue on light, white on dark, and white on #155DFC for profile pictures (color approved by the owner), when to use the mark and when the wordmark, minimum size and clear space. voice.md has a new section 7, approved by the owner: rules for every social channel, tone, length and an example post for LinkedIn, X, YouTube, Instagram, Facebook and TikTok, and profile text for each. identity.md Proof rows and the check-in example in voice.md now list what Motiv sends as emruz.com/security does. README describes the folder.
 - Consumers: emruz-website and emruz-kits. Two empty values get paths; no key was added, renamed or removed and no color changed. emruz-website can read its logo from products/emruz/assets instead of its own copy; follow-up issue in emruz-website. emruz-kits can build Emruz social images from the published brand; no follow-up issue.
